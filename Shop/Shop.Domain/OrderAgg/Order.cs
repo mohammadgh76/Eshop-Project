@@ -14,7 +14,7 @@ namespace Shop.Domain.OrderAgg
         private Order()
         {
         }
-
+        //Comment
         public Order(long userId)
         {
             UserId = userId;
