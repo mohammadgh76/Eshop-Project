@@ -24,6 +24,7 @@ namespace Shop.Domain.OrderAgg
 
         public long UserId { get; private set; }
         public OrderStatus Status { get; private set; }
+        public string ordername { get; private set; }
         public OrderDiscount? Discount { get; private set; }
         public OrderAddress? Address { get; private set; }
         public ShippingMethod? ShippingMethod { get; private set; }
