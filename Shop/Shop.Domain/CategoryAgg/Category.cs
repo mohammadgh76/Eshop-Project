@@ -1,6 +1,7 @@
 ﻿using Common.Domain;
 using Common.Domain.Exceptions;
 using Common.Domain.Exceptions.SlugExcp;
+using Common.Domain.Utilites;
 using Common.Domain.ValueObjects;
 using Shop.Domain.CategoryAgg.CategoryDomainServices;
 using Shop.Domain.ProductAgg.ProductServices;
@@ -26,7 +27,7 @@ namespace Shop.Domain.CategoryAgg
         {
             Guard(title, slug,categoryServiec);
             Title = title;
-            Slug = slug;
+            Slug = slug.ToSlug();
             SeoData = seoData;
         }
 
@@ -34,7 +35,7 @@ namespace Shop.Domain.CategoryAgg
         {
             Guard(title, slug, categoryServiec);
             Title = title;
-            Slug = slug;
+            Slug = slug.ToSlug();
             SeoData = seoData;
         }
 
