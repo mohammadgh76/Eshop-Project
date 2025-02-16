@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Shop.Domain.SiteEntites
 {
-    internal class Banner
+    public class Banner
     {
         public string Link { get;private set; }
         public string ImageName { get; private set; }

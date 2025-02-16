@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Shop.Domain.SiteEntites
 {
-    internal class Slider : BaseEntity
+    public class Slider : BaseEntity
     {
 
         public string  Title { get;private set; }
