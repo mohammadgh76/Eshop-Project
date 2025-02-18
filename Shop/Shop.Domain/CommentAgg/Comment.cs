@@ -10,12 +10,12 @@ namespace Shop.Domain.CommentAgg
 {
     public class Comment: AggregateRoot
     {
-        public Comment(long userId, long productId, CommentStaus staus, string text)
+        public Comment(long userId, long productId,string text)
         {
             NullOrEmptyDomainDataException.CheckString(text, nameof(text));
             UserId = userId;
             ProductId = productId;
-            Staus = staus;
+            Staus = CommentStaus.Pendding;
             Text = text;
         }
 
