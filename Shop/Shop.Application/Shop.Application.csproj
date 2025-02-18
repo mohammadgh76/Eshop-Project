@@ -6,4 +6,42 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Comment\ChangStatus\" />
+    <Folder Include="Comment\Edit\" />
+    <Folder Include="Order\AddItem\" />
+    <Folder Include="Order\DeletItem\" />
+    <Folder Include="Order\ChangCount\" />
+    <Folder Include="Product\RemoveImage\" />
+    <Folder Include="Product\AddImage\" />
+    <Folder Include="Product\Create\" />
+    <Folder Include="Product\Edit\" />
+    <Folder Include="Role\Create\" />
+    <Folder Include="Role\Edit\" />
+    <Folder Include="Seller\DeletInventory\" />
+    <Folder Include="Seller\EditInventory\" />
+    <Folder Include="Seller\Create\" />
+    <Folder Include="Seller\Edit\" />
+    <Folder Include="Seller\ChaengStatus\" />
+    <Folder Include="Seller\AddInventory\" />
+    <Folder Include="SiteEntities\Banner\Create\" />
+    <Folder Include="SiteEntities\Banner\Edit\" />
+    <Folder Include="SiteEntities\Banner\Remove\" />
+    <Folder Include="SiteEntities\Slider\Create\" />
+    <Folder Include="SiteEntities\Slider\Edit\" />
+    <Folder Include="SiteEntities\Slider\Remove\" />
+    <Folder Include="User\ChargeWallet\" />
+    <Folder Include="User\Register\" />
+    <Folder Include="User\EditAddress\" />
+    <Folder Include="User\DeleteAddress\" />
+    <Folder Include="User\Edit\" />
+    <Folder Include="User\Create\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common.Application\Common.Application.csproj" />
+    <ProjectReference Include="..\..\Common\Common.Domain\Common.Domain.csproj" />
+    <ProjectReference Include="..\Shop.Domain\Shop.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Shop.Domain.CategoryAgg.CategoryRepo
 {
-    public interface ICommentRepository : IBaseRepository<Category>
+    public interface ICategoryRepository : IBaseRepository<Category>
     {
     }
 }
