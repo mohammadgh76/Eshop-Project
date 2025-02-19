@@ -1,5 +1,6 @@
 ﻿using Common.Domain;
 using Common.Domain.Exceptions;
+using Shop.Domain.SellerAgg.SellerDomainServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,14 +22,18 @@ namespace Shop.Domain.SellerAgg
         {
         }
 
-        public Seller(long userId, string shopName, string nationalCode)
+        public Seller(long userId, string shopName, string nationalCode, ISellerDomainService sellerDomainService)
         {
             Guard(shopName, nationalCode);
-
             UserId = userId;
             ShopName = shopName;
             NationalCode = nationalCode;
             Inventories = new List<SellerInventory>();
+            if (sellerDomainService.CheckSellerInfoIsDuplicated(this) is false)
+            {
+                throw new InvalidDomainDataException("اطلاعات نامعتبر است");
+            }
+
         }
 
         public void ChangeStatus(SellerStatus status)
@@ -37,11 +42,19 @@ namespace Shop.Domain.SellerAgg
             LastUpdate = DateTime.Now;
         }
 
-        public void Edit(string shopName, string nationalCode)
+        public void Edit(string shopName, string nationalCode, ISellerDomainService sellerDomainService,SellerStatus status )
         {
             Guard(shopName, nationalCode);
+            if (nationalCode != NationalCode)
+            {
+                if (sellerDomainService.CheckSellerNationalCodeIsDuplicated(nationalCode) is false)
+                {
+                    throw new InvalidDomainDataException("کد ملی تکراری است");
+                }
+            }
             ShopName = shopName;
             NationalCode = nationalCode;
+            ChangeStatus(status);
         }
 
         public void AddInventory(SellerInventory inventory)
@@ -52,24 +65,24 @@ namespace Shop.Domain.SellerAgg
             Inventories.Add(inventory);
         }
 
-        public void EditInventory(SellerInventory newInventory)
+        public void EditInventory(long inventory, int count, int price, int discount)
         {
-            var currentInventory = Inventories.FirstOrDefault(f => f.Id == newInventory.Id);
+            var currentInventory = Inventories.FirstOrDefault(f => f.Id == inventory);
             if (currentInventory == null)
                 throw new NullOrEmptyDomainDataException("محصول یافت نشد");
 
-            Inventories.Remove(currentInventory);
-            Inventories.Add(newInventory);
+
+            currentInventory.Edit(count, price, discount);
         }
 
-        public void DeleteInventory(long inventoryId)
-        {
-            var currentInventory = Inventories.FirstOrDefault(f => f.Id == inventoryId);
-            if (currentInventory == null)
-                throw new NullOrEmptyDomainDataException("محصول یافت نشد");
+        //public void DeleteInventory(long inventoryId)
+        //{
+        //    var currentInventory = Inventories.FirstOrDefault(f => f.Id == inventoryId);
+        //    if (currentInventory == null)
+        //        throw new NullOrEmptyDomainDataException("محصول یافت نشد");
 
-            Inventories.Remove(currentInventory);
-        }
+        //    Inventories.Remove(currentInventory);
+        //}
 
         public void Guard(string shopName, string nationalCode)
         {
