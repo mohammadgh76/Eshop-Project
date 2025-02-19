@@ -11,5 +11,7 @@ namespace Shop.Application._Utilities
         public const string ProductImagesLocalAddress = "wwwroot/products/images";
         public const string ProductImagesGallery = "wwwroot/products/images/gallery";
 
+        public const string BannerImages = "wwwroot/products/images/banner";
+        public const string SliderImages = "wwwroot/products/images/gallery/slider";
     }
 }

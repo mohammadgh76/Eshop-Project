@@ -7,20 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Role\Create\" />
-    <Folder Include="Role\Edit\" />
-    <Folder Include="Seller\DeletInventory\" />
-    <Folder Include="Seller\EditInventory\" />
-    <Folder Include="Seller\Create\" />
-    <Folder Include="Seller\Edit\" />
-    <Folder Include="Seller\ChaengStatus\" />
-    <Folder Include="Seller\AddInventory\" />
-    <Folder Include="SiteEntities\Banner\Create\" />
-    <Folder Include="SiteEntities\Banner\Edit\" />
-    <Folder Include="SiteEntities\Banner\Remove\" />
-    <Folder Include="SiteEntities\Slider\Create\" />
-    <Folder Include="SiteEntities\Slider\Edit\" />
-    <Folder Include="SiteEntities\Slider\Remove\" />
     <Folder Include="User\ChargeWallet\" />
     <Folder Include="User\Register\" />
     <Folder Include="User\EditAddress\" />
