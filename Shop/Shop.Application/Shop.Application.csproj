@@ -7,13 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Order\AddItem\" />
-    <Folder Include="Order\DeletItem\" />
-    <Folder Include="Order\ChangCount\" />
     <Folder Include="Product\RemoveImage\" />
     <Folder Include="Product\AddImage\" />
-    <Folder Include="Product\Create\" />
-    <Folder Include="Product\Edit\" />
     <Folder Include="Role\Create\" />
     <Folder Include="Role\Edit\" />
     <Folder Include="Seller\DeletInventory\" />

@@ -15,11 +15,6 @@ namespace Shop.Domain.ProductAgg
     public class Product : BaseEntity
     {
 
-
-        private Product()
-        {
-            
-        }
         
         public string Title { get;private set; }
         public string ImageName { get; private set; }
@@ -49,15 +44,15 @@ namespace Shop.Domain.ProductAgg
             Slug = slug;
             SeoData = seoData;
         }
+
         public void Edit(
-                        string title, string imageName,
+                        string title,
                         string description, long categoryId,
                         long subCategoryId, long subSubCategoryId,
                         string slug, SeoData seoData, IProductDomainService productDomainService)
         {
-            Guard(title, imageName, slug, description, productDomainService);
+            Guard(title,slug, description, productDomainService);
             Title = title;
-            ImageName = imageName;
             Description = description;
             CategoryId = categoryId;
             SubCategoryId = subCategoryId;
@@ -80,17 +75,23 @@ namespace Shop.Domain.ProductAgg
             }
         }
 
+        public void SetImageName(string imageName)
+        {
+            NullOrEmptyDomainDataException.CheckString(imageName, nameof(imageName));
+
+            ImageName = imageName;
+        }
+
         public void SetSpecification(List<ProductSpecification> productSpecifications)
         {
-            productSpecifications.ForEach(p => p.PrpductId = Id);
+            productSpecifications.ForEach(p => p.ProductId = Id);
             Specifications = productSpecifications;
         }
 
-        public void Guard(string title, string imageName, string slug,
+        public void Guard(string title,string slug,
                         string description, IProductDomainService productDomainService)
         {
             NullOrEmptyDomainDataException.CheckString(title, nameof(title));
-            NullOrEmptyDomainDataException.CheckString(imageName, nameof(imageName));
             NullOrEmptyDomainDataException.CheckString(description, nameof(description));
             if (productDomainService.IsSlugExist(slug) && slug != Slug)
             {

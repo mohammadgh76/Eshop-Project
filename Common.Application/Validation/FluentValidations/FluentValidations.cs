@@ -1,5 +1,6 @@
 ﻿using Common.Application.FileUtil;
 using Common.Application.SecurityUtil;
+using Common.Domain;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 
@@ -29,6 +30,18 @@ namespace Common.Application.Validation.FluentValidations
                     return;
 
                 if (!FileValidation.IsValidFile(file))
+                {
+                    context.AddFailure(errorMessage);
+                }
+            });
+        }
+
+
+        public static IRuleBuilderOptionsConditions<T, string> ValidatNationalCode<T>(this IRuleBuilder<T, string> ruleBuilder, string errorMessage = "کد ملی نامعتبر است")
+        {
+            return ruleBuilder.Custom((nationalCode, context) =>
+            {
+                if (IranianNationalIdChecker.IsValid(nationalCode) == false)
                 {
                     context.AddFailure(errorMessage);
                 }
