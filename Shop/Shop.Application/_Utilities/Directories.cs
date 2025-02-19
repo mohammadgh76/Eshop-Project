@@ -9,5 +9,7 @@ namespace Shop.Application._Utilities
     public static class Directories
     {
         public const string ProductImagesLocalAddress = "wwwroot/products/images";
+        public const string ProductImagesGallery = "wwwroot/products/images/gallery";
+
     }
 }
