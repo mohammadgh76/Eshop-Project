@@ -10,7 +10,7 @@ namespace Shop.Domain.ProductAgg
 {
     public class ProductSpecification : BaseEntity
     {
-        public ProductSpecification(long prpductId, string key, string value)
+        public ProductSpecification(string key, string value)
         {
             NullOrEmptyDomainDataException.CheckString(key, nameof(key));
             NullOrEmptyDomainDataException.CheckString(value, nameof(value));
@@ -19,7 +19,7 @@ namespace Shop.Domain.ProductAgg
             Value = value;
         }
 
-        public long PrpductId { get; internal set; }
+        public long ProductId { get; internal set; }
         public string Key { get; internal set; }
         public string Value { get; internal set; }
     }
