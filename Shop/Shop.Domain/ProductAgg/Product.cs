@@ -9,6 +9,7 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Shop.Domain.ProductAgg
 {
@@ -34,7 +35,7 @@ namespace Shop.Domain.ProductAgg
                         long subCategoryId, long subSubCategoryId,
                         string slug, SeoData seoData, IProductDomainService productDomainService)
         {
-            Guard(title, imageName, slug, description, productDomainService);
+            Guard(title,slug, description, productDomainService);
             Title = title;
             ImageName = imageName;
             Description = description;
@@ -66,13 +67,27 @@ namespace Shop.Domain.ProductAgg
            Images.Add(image);
         }
 
-        public void RemoveImages(long imageId)
+        public string RemoveImages(long imageId)
         {
             var res = Images.FirstOrDefault(r=> r.Id == imageId);
-            if (res != null) 
-            { 
-                Images.Remove(res);    
+            if (res == null) 
+            {
+                throw new InvalidDomainDataException("تصویر یافت نشد");
             }
+            string name = FindProductImageName(imageId);
+            Images.Remove(res);
+            return name;
+        }
+
+        public string FindProductImageName(long imageId)
+        {
+            var res = Images.FirstOrDefault(r => r.Id == imageId);
+            if (res == null)
+            {
+                throw new InvalidDomainDataException("تصویر یافت نشد");
+            }
+            string name = res.Imagename;
+            return name;
         }
 
         public void SetImageName(string imageName)
