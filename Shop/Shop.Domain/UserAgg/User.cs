@@ -23,6 +23,7 @@ namespace Shop.Domain.UserAgg
             Email = email;
             Password = password;
             Gender = gender;
+            AvatarName = "avatar.png";
         }
 
         public string Name { get; private set; }
@@ -30,6 +31,7 @@ namespace Shop.Domain.UserAgg
         public string PhoneNumber { get; private set; }
         public string Email { get; private set; }
         public string Password { get; private set; }
+        public string AvatarName { get; private set; }
         public Gender Gender { get; private set; }
         public List<UserRole> Roles { get; private set; }
         public List<Wallet> Wallets { get; private set; }
@@ -66,14 +68,14 @@ namespace Shop.Domain.UserAgg
             Addresses.Remove(oldAddress);
         }
 
-        public void EditAddress(UserAddress address)
+        public void EditAddress(UserAddress address, long addressId)
         {
             var oldAddress = Addresses.FirstOrDefault(f => f.Id == address.Id);
             if (oldAddress == null)
                 throw new NullOrEmptyDomainDataException("Address Not found");
 
-            Addresses.Remove(oldAddress);
-            Addresses.Add(address);
+            oldAddress.Edit(address.Shire, address.City,address.PostalCode, address.PostalAddress, address.PhoneNumber, address.Name,
+                address.Family, address.NationalCode);
         }
 
         public void ChargeWallet(Wallet wallet)
@@ -89,6 +91,14 @@ namespace Shop.Domain.UserAgg
             Roles.AddRange(roles);
         }
 
+        public void SetAvatarName(string imgName)
+        {
+            if (string.IsNullOrWhiteSpace(imgName))
+            {
+                AvatarName = "avatar.png";
+            }
+            AvatarName = imgName;
+        }
         public void Guard(string phoneNumber, string email, IDomainUserService domainService)
         {
             NullOrEmptyDomainDataException.CheckString(phoneNumber, nameof(phoneNumber));

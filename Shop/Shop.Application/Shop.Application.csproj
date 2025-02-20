@@ -7,15 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="User\ChargeWallet\" />
-    <Folder Include="User\Register\" />
-    <Folder Include="User\EditAddress\" />
-    <Folder Include="User\DeleteAddress\" />
-    <Folder Include="User\Edit\" />
-    <Folder Include="User\Create\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\..\Common.Application\Common.Application.csproj" />
     <ProjectReference Include="..\..\Common\Common.Domain\Common.Domain.csproj" />
     <ProjectReference Include="..\Shop.Domain\Shop.Domain.csproj" />

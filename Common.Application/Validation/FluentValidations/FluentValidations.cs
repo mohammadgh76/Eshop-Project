@@ -47,5 +47,16 @@ namespace Common.Application.Validation.FluentValidations
                 }
             });
         }
+
+        public static IRuleBuilderOptionsConditions<T, string> ValidatePhonNumber<T>(this IRuleBuilder<T, string> ruleBuilder, string errorMessage = ValidationMessages.InvalidPhoneNumber)
+        {
+            return ruleBuilder.Custom((phonenumber, context) =>
+            {
+                if (string.IsNullOrWhiteSpace(phonenumber) || phonenumber.Length is not 11 || !phonenumber.StartsWith('0'))
+                {
+                    context.AddFailure(errorMessage);
+                }
+            });
+        }
     }
 }
