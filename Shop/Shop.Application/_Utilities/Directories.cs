@@ -13,5 +13,8 @@ namespace Shop.Application._Utilities
 
         public const string BannerImages = "wwwroot/products/images/banner";
         public const string SliderImages = "wwwroot/products/images/gallery/slider";
+
+        public const string UserAvatars = "wwwroot/users/images/userAvata";
+
     }
 }
