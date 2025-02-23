@@ -20,6 +20,7 @@ namespace Shop.Domain.OrderAgg
         public int Count { get; private set; }
         public int Price { get; private set; }
         public int TotalPrice => Price * Count;
+        public Order Order { get; private set; }
 
         public void ChangeCount(int newCount)
         {
