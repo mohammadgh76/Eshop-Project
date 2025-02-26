@@ -37,6 +37,8 @@ namespace Common.Query.Filters
     }
 
     public class BaseFilter<TDataDTO, TParamDTO> : BaseFilter
+        where TParamDTO : BaseFilterParam
+        where TDataDTO : BaseDTO
     {
         public List<TDataDTO> Data { get; set; }
         public TParamDTO? FilterParam { get; set; }

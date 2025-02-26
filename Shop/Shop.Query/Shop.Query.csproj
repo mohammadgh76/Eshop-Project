@@ -16,12 +16,4 @@
     <ProjectReference Include="..\Shop.Infrastructure\Shop.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="User\" />
-    <Folder Include="Role\" />
-    <Folder Include="Seller\" />
-    <Folder Include="SiteEntities\" />
-    <Folder Include="Order\" />
-  </ItemGroup>
-
 </Project>

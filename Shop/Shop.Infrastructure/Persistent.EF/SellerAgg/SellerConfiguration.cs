@@ -13,7 +13,7 @@ namespace Shop.Infrastructure.Persistent.EF.SellerAgg
     {
         public void Configure(EntityTypeBuilder<Seller> builder)
         {
-            builder.ToTable("sellers" , "seller");
+            builder.ToTable("Sellers" , "Seller");
             builder.HasKey(x => x.Id);
 
             builder.Property(b=> b.ShopName)
@@ -28,7 +28,7 @@ namespace Shop.Infrastructure.Persistent.EF.SellerAgg
 
             builder.OwnsMany(b=> b.Inventories, option =>
             {
-                option.ToTable("inventories", "seller");
+                option.ToTable("Inventories", "Seller");
 
                 option.HasKey(b => b.Id);
                 option.HasIndex(b => b.ProductId);

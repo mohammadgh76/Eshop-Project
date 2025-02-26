@@ -13,7 +13,7 @@ namespace Shop.Infrastructure.Persistent.EF.RoleAgg
     {
         public void Configure(EntityTypeBuilder<Role> builder)
         {
-            builder.ToTable("roles", "role");
+            builder.ToTable("Roles", "Role");
 
             builder.HasKey(x => x.Id);
             builder.Property(b=> b.Title)
@@ -22,7 +22,7 @@ namespace Shop.Infrastructure.Persistent.EF.RoleAgg
 
             builder.OwnsMany(b => b.Permissions, option =>
             {
-                option.ToTable("permission", "role");
+                option.ToTable("Permission", "Role");
             });
         }
     }

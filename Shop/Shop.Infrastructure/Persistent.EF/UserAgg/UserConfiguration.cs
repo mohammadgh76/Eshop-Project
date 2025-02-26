@@ -13,7 +13,7 @@ namespace Shop.Infrastructure.Persistent.EF.UserAgg
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-            builder.ToTable("users", "user");
+            builder.ToTable("Users", "User");
 
             builder.HasIndex(b => b.PhoneNumber).IsUnique();
             builder.HasIndex(b => b.Email).IsUnique();
@@ -44,7 +44,7 @@ namespace Shop.Infrastructure.Persistent.EF.UserAgg
 
             builder.OwnsMany(b => b.Addresses, op =>
             {
-                op.ToTable("Addresses", "user");
+                op.ToTable("Addresses", "User");
                 op.HasIndex(b=> b.UserId);
                 op.Property(b => b.Shire)
                      .IsRequired().HasMaxLength(100);
@@ -74,7 +74,7 @@ namespace Shop.Infrastructure.Persistent.EF.UserAgg
 
             builder.OwnsMany(b => b.Wallets, op =>
             {
-                op.ToTable("Wallets", "user");
+                op.ToTable("Wallets", "User");
                 op.HasIndex(b => b.UserId);
 
                 op.Property(b => b.Desciption)
@@ -84,7 +84,7 @@ namespace Shop.Infrastructure.Persistent.EF.UserAgg
 
             builder.OwnsMany(b => b.Roles, option =>
             {
-                option.ToTable("Roles", "user");
+                option.ToTable("Roles", "User");
                 option.HasIndex(b => b.UserId);
             });
         }

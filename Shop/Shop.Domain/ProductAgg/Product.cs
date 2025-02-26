@@ -29,6 +29,10 @@ namespace Shop.Domain.ProductAgg
         public List<ProductSpecification> Specifications { get; private set; }
 
 
+        private Product()
+        {
+            
+        }
         public Product(
                         string title, string imageName,
                         string description, long categoryId,

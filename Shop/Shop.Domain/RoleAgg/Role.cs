@@ -12,7 +12,7 @@ namespace Shop.Domain.RoleAgg
     public class Role : AggregateRoot
     {
         public string Title { get; private set; }
-        public List<RolePermission> Permissions { get; private set; }
+        public List<RolePermission> Permissions { get; protected set; }
 
         private Role()
         {

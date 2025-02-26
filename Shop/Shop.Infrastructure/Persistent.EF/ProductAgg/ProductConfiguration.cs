@@ -13,7 +13,7 @@ namespace Shop.Infrastructure.Persistent.EF.ProductAgg
     {
         public void Configure(EntityTypeBuilder<Product> builder)
         {
-            builder.ToTable("products", "product");
+            builder.ToTable("Products", "Product");
             builder.HasKey(x => x.Id);
 
             builder.Property(p=> p.Title)
@@ -73,7 +73,7 @@ namespace Shop.Infrastructure.Persistent.EF.ProductAgg
 
             builder.OwnsMany(b => b.Images, option =>
             {
-                option.ToTable("images", "product");
+                option.ToTable("Images", "Product");
                 option.Property(op => op.Sequence).HasDefaultValue(1);
                 option.Property(op => op.Imagename)
                 .HasMaxLength(150)
@@ -83,7 +83,7 @@ namespace Shop.Infrastructure.Persistent.EF.ProductAgg
 
             builder.OwnsMany(b => b.Specifications, option =>
             {
-                option.ToTable("specifications", "product");
+                option.ToTable("Specifications", "Product");
                 option.Property(op => op.Value)
                 .IsRequired()
                 .HasMaxLength(100);

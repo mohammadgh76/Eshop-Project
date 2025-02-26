@@ -13,7 +13,7 @@ namespace Shop.Infrastructure.Persistent.EF.CommentAgg
     {
         public void Configure(EntityTypeBuilder<Comment> builder)
         {
-            builder.ToTable("comment", "dbo");
+            builder.ToTable("Comment", "dbo");
             builder.HasKey(c => c.Id);
 
             builder.Property(p => p.Text)

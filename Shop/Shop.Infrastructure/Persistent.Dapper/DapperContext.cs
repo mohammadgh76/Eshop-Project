@@ -22,6 +22,12 @@ namespace Shop.Infrastructure.Persistent.Dapper
             return new SqlConnection(_ConnectionString);
         }
 
-        public string Inventories => "[seller].inventories";
+        public string Inventories => "[Seller].Inventories";
+        public string orderItems => "[Order].Items";
+        public string products => "[Product].Products";
+
+        public string sellers => "[Seller].Sellers";
+
+
     }
 }
