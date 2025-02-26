@@ -1,0 +1,23 @@
+﻿using Common.Application;
+using Shop.Application.Role.Create;
+using Shop.Application.Role.Edit;
+using Shop.Query.Role.DTOs;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Shop.Presentation.Facade.Role
+{
+    public interface IROleFacade
+    {
+        Task<OperationResult> Create(RoleCreateCommand command);
+        Task<OperationResult> Edit(RoleEditCommand command);
+
+        Task<RoleDTO> GetById(long id);
+        Task<List<RoleDTO>> GetRoles();
+
+
+    }
+}

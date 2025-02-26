@@ -14,7 +14,7 @@ namespace Shop.Infrastructure.Persistent.EF.CategoryAgg
         public void Configure(EntityTypeBuilder<Category> builder)
         {
 
-            builder.ToTable("categories", "dbo");
+            builder.ToTable("Categories", "dbo");
 
             builder.HasKey(c => c.Id);
             builder.Property(b => b.Slug)
@@ -33,6 +33,7 @@ namespace Shop.Infrastructure.Persistent.EF.CategoryAgg
             #region Category ValueObjects Mapping
             builder.OwnsOne(b=> b.SeoData, option =>
             {
+                
                 option.Property(seoData => seoData.MetaDescription)
                 .HasMaxLength(50)
                 .HasColumnName("MetaDescription");

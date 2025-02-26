@@ -3,14 +3,14 @@ using Shop.Domain.RoleAgg.Enums;
 
 namespace Shop.Domain.RoleAgg
 {
-    public class RolePermission:BaseEntity
+    public class RolePermission : BaseEntity
     {
-        public RolePermission(Permission permission)
+        public RolePermission(Permission rolePermission)
         {
-            Permission = permission;
+            PermissionRole = rolePermission;
         }
 
         public long RoleId { get; set; }
-        public Permission Permission { get; set; }
+        public Permission PermissionRole { get; set; }
     }
 }

@@ -22,6 +22,11 @@ namespace Shop.Domain.CategoryAgg
         public SeoData SeoData { get; private set; }
         public List<Category> CategoryChild {  get; private set; }
         public long? ParentId { get; private set; }
+
+        private Category()
+        {
+            
+        }
         public Category(string title, string slug, SeoData seoData, ICategoryDomainServices categoryServiec)
         {
             Guard(title, slug,categoryServiec);

@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace Shop.Application.SiteEntities.Banner.Create
 {
-    public class CreateSliderCommand: IBaseCommand
+    public class CreateBannerCommand: IBaseCommand
     {
-        public CreateSliderCommand(string link, IFormFile imagefile, Possition possition)
+        public CreateBannerCommand(string link, IFormFile imagefile, Possition possition)
         {
             Link = link;
             ImageFile = imagefile;

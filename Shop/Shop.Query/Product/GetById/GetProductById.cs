@@ -6,13 +6,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Shop.Query.Product.GetProductsQuery
+namespace Shop.Query.Product.GetById
 {
-    public class GetProductQuery : IBaseQuery<ProductDto>
+    public class GetProductById : IBaseQuery<ProductDto>
     {
-        public int ProductId { get; }
+        public long ProductId { get; set; }
 
-        public GetProductQuery(int productId)
+        public GetProductById(long productId)
         {
             ProductId = productId;
         }

@@ -1,0 +1,26 @@
+﻿using Common.Application;
+using Shop.Application.Category.AddChild;
+using Shop.Application.Category.Create;
+using Shop.Application.Category.Edit;
+using Shop.Domain.CategoryAgg;
+using Shop.Query.Category.DTOs;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Shop.Presentation.Facade.Category
+{
+    public interface ICategoryFacade
+    {
+        Task<OperationResult> AddChild(AddChildCategoryCommand command);
+        Task<OperationResult> Edit(EditCategoryCommand command);
+        Task<OperationResult> Create(CreateCategoryCommand command);
+
+        Task<CetegoryDTO> GetById(long id);
+        Task<SubCetegoryDTO> GetByParentId(EditCategoryCommand command);
+        Task<List<CetegoryDTO>> GetList(CreateCategoryCommand command);
+
+    }
+}

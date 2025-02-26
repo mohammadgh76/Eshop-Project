@@ -14,7 +14,7 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
     {
         public void Configure(EntityTypeBuilder<Order> builder)
         {
-            builder.ToTable("orders", "order");
+            builder.ToTable("Orders", "Order");
 
             #region Order ValueObjects Mapping
             builder.OwnsOne(b => b.Discount, option =>
@@ -46,7 +46,7 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
 
             builder.OwnsMany(order => order.Items, option => 
             {
-                option.ToTable("items", "order");            
+                option.ToTable("Items", "Order");            
                 option.Property(ItemsProperty=> ItemsProperty.Count).HasDefaultValue(1);
                 option.Property(ItemsProperty => ItemsProperty.Price).HasDefaultValue(100000);
 
@@ -54,7 +54,7 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
 
             builder.OwnsOne(order => order.Address, option =>
             {
-                option.ToTable("adrress", "order");
+                option.ToTable("Adrress", "Order");
 
                 option.Property(adrressProperty => adrressProperty.Shire).HasMaxLength(50);
                 option.Property(adrressProperty => adrressProperty.Name).HasMaxLength(50);

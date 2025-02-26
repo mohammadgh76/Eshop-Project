@@ -5,7 +5,7 @@ using Shop.Domain.SiteEntites.SiteEntiteisRepo;
 
 namespace Shop.Application.SiteEntities.Banner.Create
 {
-    internal class CreateSliderCommandHandler : IBaseCommandHandler<CreateSliderCommand>
+    internal class CreateSliderCommandHandler : IBaseCommandHandler<CreateBannerCommand>
     {
         private readonly IBannerRepo bannerRepo;
         private readonly ILocalFileService localService;
@@ -16,7 +16,7 @@ namespace Shop.Application.SiteEntities.Banner.Create
             this.localService = localService;
         }
 
-        public async Task<OperationResult> Handle(CreateSliderCommand request, CancellationToken cancellationToken)
+        public async Task<OperationResult> Handle(CreateBannerCommand request, CancellationToken cancellationToken)
         {
             var imagename = await localService.SaveFileAndGenerateName(request.ImageFile, Directories.BannerImages);
 
