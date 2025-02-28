@@ -7,18 +7,22 @@ namespace Shop.Query.Category.GetList
 {
     public class GetCategoryListQueryHandler : IBaseQueryHandler<GetCategoryListQuery, List<CetegoryDTO>>
     {
-        private readonly ShopContext shopContext;
+        private readonly ShopContext _shopContext;
 
         public GetCategoryListQueryHandler(ShopContext shopContext)
         {
-            this.shopContext = shopContext;
+            _shopContext = shopContext;
         }
 
-        public async Task<List<CetegoryDTO>> Handle(GetCategoryListQuery request, CancellationToken cancellationToken)
+        public  async Task<List<CetegoryDTO>> Handle(GetCategoryListQuery request, CancellationToken cancellationToken)
         {
-            var listOfCategories = await shopContext.Categories.ToListAsync();
+            var listOfCategories = await _shopContext.Categories
+                                                    .Where(r => r.ParentId == null)
+                                                    .Include(c => c.CategoryChild)
+                                                    .ThenInclude(c => c.CategoryChild)
+                                                    .OrderByDescending(d => d.Id).ToListAsync(cancellationToken);
 
-           return listOfCategories.MapCategoryToDTOList();
+            return listOfCategories.Map();
         }
     }
 }

@@ -2,6 +2,7 @@
 using Shop.Application.Category.AddChild;
 using Shop.Application.Category.Create;
 using Shop.Application.Category.Edit;
+using Shop.Application.Category.Remove;
 using Shop.Domain.CategoryAgg;
 using Shop.Query.Category.DTOs;
 using System;
@@ -17,10 +18,10 @@ namespace Shop.Presentation.Facade.Category
         Task<OperationResult> AddChild(AddChildCategoryCommand command);
         Task<OperationResult> Edit(EditCategoryCommand command);
         Task<OperationResult> Create(CreateCategoryCommand command);
-
+        Task<OperationResult> Remove(RemoveCategoryCommand command);
         Task<CetegoryDTO> GetById(long id);
-        Task<SubCetegoryDTO> GetByParentId(EditCategoryCommand command);
-        Task<List<CetegoryDTO>> GetList(CreateCategoryCommand command);
+        Task<List<SubCetegoryDTO>> GetByParentId(long ParentId);
+        Task<List<CetegoryDTO>> GetList();
 
     }
 }

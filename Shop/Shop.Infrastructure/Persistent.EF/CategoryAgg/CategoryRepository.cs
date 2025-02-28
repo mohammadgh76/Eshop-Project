@@ -1,4 +1,5 @@
-﻿using Shop.Domain.CategoryAgg;
+﻿using Microsoft.EntityFrameworkCore;
+using Shop.Domain.CategoryAgg;
 using Shop.Domain.CategoryAgg.CategoryRepo;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,46 @@ namespace Shop.Infrastructure.Persistent.EF.CategoryAgg
     {
         public CategoryRepository(ShopContext context) : base(context)
         {
+            
         }
+
+        public async Task<bool> Remove(long id)
+        {
+            var res = await Context.Categories.Include(a=> a.CategoryChild).ThenInclude(a=> a.CategoryChild)
+                                                   .FirstOrDefaultAsync(a => a.Id == id);
+            if (res == null)
+                return false;
+
+            var IsExistsProduct = await Context.Products
+                                        .AnyAsync(
+                                                    a => a.CategoryId == id
+                                                    || a.SubCategoryId == id 
+                                                    || a.SubSubCategoryId == id
+                                                );
+            if (IsExistsProduct)
+            {
+                return false;
+            }
+
+            if (res.CategoryChild.Any(a => a.CategoryChild.Any()))
+            {
+                Context.RemoveRange(res.CategoryChild.SelectMany(s => s.CategoryChild));
+            }
+
+            Context.RemoveRange(res.CategoryChild);
+            Context.Remove(res);
+            Context.SaveChanges();
+            return true;
+        }
+
+        //public void SaveCahnges()
+        //{
+        //    Context.SaveChanges();
+        //}
+
+        //void ICategoryRepository.AddCategory(Category category)
+        //{
+        //    Context.Add(category);
+        //}
     }
 }

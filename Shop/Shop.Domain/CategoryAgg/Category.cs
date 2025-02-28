@@ -20,7 +20,7 @@ namespace Shop.Domain.CategoryAgg
         public string Title { get;private set; }
         public string Slug { get; private set; }
         public SeoData SeoData { get; private set; }
-        public List<Category> CategoryChild {  get; private set; }
+        public List<Category> CategoryChild {  get; private set; } = new List<Category>();
         public long? ParentId { get; private set; }
 
         private Category()
@@ -33,6 +33,7 @@ namespace Shop.Domain.CategoryAgg
             Title = title;
             Slug = slug.ToSlug();
             SeoData = seoData;
+            CategoryChild = new List<Category>();
         }
 
         public void Edit(string title, string slug, SeoData seoData, ICategoryDomainServices categoryServiec)
@@ -45,16 +46,17 @@ namespace Shop.Domain.CategoryAgg
 
         public void AddChild(string title, string slug, SeoData seoData, ICategoryDomainServices categoryServiec)
         {
-            CategoryChild.Add(new Category(title, slug, seoData, categoryServiec)
-            {
-                ParentId = Id
-            });
+            var newChild = new Category(title, slug, seoData, categoryServiec) 
+            { 
+                 ParentId = Id
+            };
+            CategoryChild.Add(newChild);
         }
         public void Guard(string title, string slug,ICategoryDomainServices categoryServiec )
         {
             NullOrEmptyDomainDataException.CheckString(title, nameof(title));
             NullOrEmptyDomainDataException.CheckString(slug, nameof(slug));
-            if (categoryServiec.SlugIsExist(slug) && slug != Slug)
+            if (categoryServiec.SlugIsExist(slug))
             {
                 throw new SlugDuplictaedException();
             }

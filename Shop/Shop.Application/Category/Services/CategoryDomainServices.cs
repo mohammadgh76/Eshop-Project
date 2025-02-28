@@ -1,4 +1,5 @@
 ﻿using Shop.Domain.CategoryAgg.CategoryDomainServices;
+using Shop.Domain.CategoryAgg.CategoryRepo;
 using Shop.Domain.ProductAgg.ProductRepo;
 using System;
 using System.Collections.Generic;
@@ -10,16 +11,16 @@ namespace Shop.Application.Category.Services
 {
     public class CategoryDomainServices : ICategoryDomainServices
     {
-        private readonly IProductRepo productRepo;
+        private readonly ICategoryRepository categoryRepo;
 
-        public CategoryDomainServices(IProductRepo productRepo)
+        public CategoryDomainServices(ICategoryRepository categoryRepo)
         {
-            this.productRepo = productRepo;
+            this.categoryRepo = categoryRepo;
         }
 
-        public async Task<bool> SlugIsExist(string slug)
+        public bool SlugIsExist(string slug)
         {
-           return await productRepo.ExistsAsync(a => a.Slug == slug);
+           return categoryRepo.Exists(a => a.Slug == slug);
         }
     }
 }

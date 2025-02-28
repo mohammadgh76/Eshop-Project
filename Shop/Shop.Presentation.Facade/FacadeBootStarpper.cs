@@ -6,6 +6,7 @@ using Shop.Presentation.Facade.Product;
 using Shop.Presentation.Facade.Role;
 using Shop.Presentation.Facade.Seller;
 using Shop.Presentation.Facade.SiteEntities.Banner;
+using Shop.Presentation.Facade.SiteEntities.Slider;
 using Shop.Presentation.Facade.User;
 using System;
 using System.Collections.Generic;
@@ -23,10 +24,11 @@ namespace Shop.Presentation.Facade
             services.AddScoped<ICommentFacade, CommentFacade>();
             services.AddScoped<IOrderFacade, OrderFacade>();
             services.AddScoped<IProductFacade, ProductFacade>();
-            services.AddScoped<IROleFacade, RolesFacade>();
+            services.AddScoped<IRoleFacade, RolesFacade>();
             services.AddScoped<ISellerFacade, SellerFacade>();
             services.AddScoped<IBannerFacade, BannerFacade>();
-            services.AddScoped<IUserFacade, UserFacade>();  
+            services.AddScoped<IUserFacade, UserFacade>();
+            services.AddScoped<ISliderFacade, SliderFacade>();
         }
     }
 }

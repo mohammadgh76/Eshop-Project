@@ -1,88 +1,98 @@
 ﻿using Shop.Domain.CategoryAgg;
 using Shop.Query.Category.DTOs;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Shop.Query.Category
 {
-    // This Class used for mapp query data to dto class
     public static class CategoryMapper
     {
-        public static CetegoryDTO MapCategory(this Domain.CategoryAgg.Category category)
+        public static CetegoryDTO? Map(this Domain.CategoryAgg.Category? category)
         {
+            if (category == null)
+                return null;
+
             return new CetegoryDTO()
             {
                 Title = category.Title,
-                SeoData = category.SeoData,
                 Slug = category.Slug,
                 Id = category.Id,
+                SeoData = category.SeoData,
                 DateTime = category.CreationDate,
-                CategoryChild = category.CategoryChild.MapCategoryChilds()
+                CategoryChild = category.CategoryChild?.MapChildren() ?? new List<SubCetegoryDTO>() // ✅ جلوگیری از NullReferenceException
             };
         }
 
-        public static List<SubCetegoryDTO> MapCategoryChilds( this List<Domain.CategoryAgg.Category> categoryChilds)
+        public static List<CetegoryDTO> Map(this List<Domain.CategoryAgg.Category?>? categories)
+        {
+            var model = new List<CetegoryDTO>();
+
+            if (categories == null) return model; // ✅ جلوگیری از NullReferenceException
+
+            categories.ForEach(category =>
+            {
+                if (category == null) return; // ✅ جلوگیری از NullReferenceException
+
+                model.Add(new CetegoryDTO()
+                {
+                    Title = category.Title,
+                    Slug = category.Slug,
+                    Id = category.Id,
+                    SeoData = category.SeoData,
+                    DateTime = category.CreationDate,
+                    CategoryChild = category.CategoryChild?.MapChildren() ?? new List<SubCetegoryDTO>()
+                });
+            });
+
+            return model;
+        }
+
+        public static List<SubCetegoryDTO> MapChildren(this List<Domain.CategoryAgg.Category?>? children)
         {
             var model = new List<SubCetegoryDTO>();
 
-            categoryChilds.ForEach(c =>
+            if (children == null) return model; // ✅ جلوگیری از NullReferenceException
+
+            children.ForEach(c =>
             {
+                if (c == null) return; // ✅ جلوگیری از NullReferenceException
+
                 model.Add(new SubCetegoryDTO()
                 {
                     Title = c.Title,
-                    SeoData = c.SeoData,
                     Slug = c.Slug,
                     Id = c.Id,
-                    ParentId = c.ParentId,
+                    SeoData = c.SeoData,
                     DateTime = c.CreationDate,
-                    SubCategoryChild = c.CategoryChild.MapSubCategoryChilds()
+                    ParentId = c.ParentId ?? 0, // ✅ جلوگیری از مقدار null
+                    SubCategoryChild = c.CategoryChild?.MapSecondaryChild() ?? new List<SUBSubCetegoryDTO>()
                 });
             });
-            return model;
 
+            return model;
         }
 
-        public static List<SUBSubCetegoryDTO> MapSubCategoryChilds(this List<Domain.CategoryAgg.Category> categoryChilds)
+        private static List<SUBSubCetegoryDTO> MapSecondaryChild(this List<Domain.CategoryAgg.Category?>? children)
         {
             var model = new List<SUBSubCetegoryDTO>();
 
-            categoryChilds.ForEach(c =>
+            if (children == null) return model; // ✅ جلوگیری از NullReferenceException
+
+            children.ForEach(c =>
             {
+                if (c == null) return; // ✅ جلوگیری از NullReferenceException
+
                 model.Add(new SUBSubCetegoryDTO()
                 {
                     Title = c.Title,
-                    SeoData = c.SeoData,
                     Slug = c.Slug,
-                    Id = c.Id,      
+                    Id = c.Id,
+                    SeoData = c.SeoData,
                     DateTime = c.CreationDate,
-                    ParentId= c.ParentId,
+                    ParentId = c.ParentId ?? 0, // ✅ جلوگیری از مقدار null
                 });
             });
+
             return model;
-
-        }
-
-        public static List<CetegoryDTO> MapCategoryToDTOList(this List<Domain.CategoryAgg.Category> categoryLists)
-        {
-            var categorydto = new List<CetegoryDTO>();
-
-            categoryLists.ForEach(category =>
-            {
-                categorydto.Add( new CetegoryDTO()
-                {
-                    Title = category.Title,
-                    SeoData = category.SeoData,
-                    Slug = category.Slug,
-                    Id = category.Id,
-                    DateTime = category.CreationDate,
-                    CategoryChild = category.CategoryChild.MapCategoryChilds()
-                });
-            });
-            
-            return categorydto;
         }
     }
 }

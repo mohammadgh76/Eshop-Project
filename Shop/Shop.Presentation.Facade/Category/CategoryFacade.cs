@@ -3,6 +3,7 @@ using MediatR;
 using Shop.Application.Category.AddChild;
 using Shop.Application.Category.Create;
 using Shop.Application.Category.Edit;
+using Shop.Application.Category.Remove;
 using Shop.Query.Category.DTOs;
 using Shop.Query.Category.GetById;
 using Shop.Query.Category.GetByParentId;
@@ -45,14 +46,19 @@ namespace Shop.Presentation.Facade.Category
             
         }
 
-        public Task<List<SubCetegoryDTO>> GetByParentId(long ParentId)
-        {
-            return  mediator.Send(new GetCategotyByParentId(ParentId));
-        }
-
-        public Task<List<CetegoryDTO>> GetList(CreateCategoryCommand command)
+        public Task<List<CetegoryDTO>> GetList()
         {
             return mediator.Send(new GetCategoryListQuery());
+        }
+
+        public Task<List<SubCetegoryDTO>> GetByParentId(long ParentId)
+        {
+            return mediator.Send(new GetCategotyByParentId(ParentId));
+        }
+
+        public Task<OperationResult> Remove(RemoveCategoryCommand command)
+        {
+            return mediator.Send(command);
         }
     }
 
