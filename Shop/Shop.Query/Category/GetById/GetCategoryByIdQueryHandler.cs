@@ -16,9 +16,9 @@ namespace Shop.Query.Category.GetById
 
         public async Task<CetegoryDTO> Handle(GetCategoryByIdQuery request, CancellationToken cancellationToken)
         {
-            var catogory = await shopContext.Categories
+            var catogory = await shopContext.Categories.Include(a=> a.CategoryChild)
                                             .FirstOrDefaultAsync(a=> a.Id == request.CategoryId);
-            return catogory.MapCategory();
+            return  catogory.Map();
             
         }
     }

@@ -19,7 +19,7 @@ namespace Shop.Application.Category.Create
         {
             var category = new Shop.Domain.CategoryAgg.Category(request.title, request.slug, request.SeoData, _categoryDomainServices);
             await _categoryRepository.Add(category);
-            await _categoryRepository.Save();
+           await _categoryRepository.Save();
 
             return OperationResult.Success();
 

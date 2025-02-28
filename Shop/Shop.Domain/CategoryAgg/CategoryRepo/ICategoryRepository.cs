@@ -9,5 +9,10 @@ namespace Shop.Domain.CategoryAgg.CategoryRepo
 {
     public interface ICategoryRepository : IBaseRepository<Category>
     {
+        Task<bool> Remove(long id);
+
+        //void AddCategory(Category category);
+        //void SaveCahnges();
+
     }
 }

@@ -12,16 +12,16 @@ namespace Shop.Query.Category.DTOs
     {
         public string Title { get;  set; }
         public string Slug { get;  set; }
-        public SeoData SeoData { get;  set; }
-        public List<SubCetegoryDTO> CategoryChild { get; set; }
+        public SeoData SeoData { get; set; } = null;
+        public List<SubCetegoryDTO> CategoryChild { get; set; } = new List<SubCetegoryDTO>();
     }
 
     public class SubCetegoryDTO : BaseDTO
     {
         public string Title { get; set; }
         public string Slug { get; set; }
-        public SeoData SeoData { get; set; }
-        public List<SUBSubCetegoryDTO> SubCategoryChild { get; set; }
+        public SeoData SeoData { get; set; } = null;
+        public List<SUBSubCetegoryDTO> SubCategoryChild { get; set; } = new List<SUBSubCetegoryDTO>();
         public long? ParentId { get; set; }
     }
 
@@ -29,7 +29,7 @@ namespace Shop.Query.Category.DTOs
     {
         public string Title { get; set; }
         public string Slug { get; set; }
-        public SeoData SeoData { get; set; }
+        public SeoData SeoData { get; set; } = null;
         public long? ParentId { get; set; }
 
     }

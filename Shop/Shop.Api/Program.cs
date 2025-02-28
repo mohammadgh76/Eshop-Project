@@ -1,6 +1,7 @@
 using Common.Application;
 using Common.Application.FileUtil.Interfaces;
 using Common.Application.FileUtil.Services;
+using Newtonsoft.Json;
 using Shop.Config;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,11 @@ var connectionstring = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.RegisterShopDependency(builder.Configuration.GetConnectionString("DefaultConnection"));
 CommonBootstrapper.Init(builder.Services);
 builder.Services.AddTransient<ILocalFileService, LocalFileService>();
+builder.Services.AddControllers()
+    .AddNewtonsoftJson(options =>
+    {
+        options.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore;
+    });
 
 var app = builder.Build();
 

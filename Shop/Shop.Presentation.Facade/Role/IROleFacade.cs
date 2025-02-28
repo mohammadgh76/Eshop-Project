@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Shop.Presentation.Facade.Role
 {
-    public interface IROleFacade
+    public interface IRoleFacade
     {
         Task<OperationResult> Create(RoleCreateCommand command);
         Task<OperationResult> Edit(RoleEditCommand command);

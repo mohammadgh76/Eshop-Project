@@ -8,6 +8,6 @@ namespace Shop.Domain.CategoryAgg.CategoryDomainServices
 {
     public interface ICategoryDomainServices
     {
-        Task<bool> SlugIsExist(string slug);
+        bool SlugIsExist(string slug);
     }
 }

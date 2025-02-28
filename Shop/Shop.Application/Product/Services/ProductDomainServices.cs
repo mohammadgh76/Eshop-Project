@@ -1,4 +1,5 @@
-﻿using Shop.Domain.ProductAgg.ProductServices;
+﻿using Shop.Domain.ProductAgg.ProductRepo;
+using Shop.Domain.ProductAgg.ProductServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +10,16 @@ namespace Shop.Application.Product.Services
 {
     public class ProductDomainServices : IProductDomainService
     {
+        private readonly IProductRepo productRepo;
+
+        public ProductDomainServices(IProductRepo productRepo)
+        {
+            this.productRepo = productRepo;
+        }
+
         public bool IsSlugExist(string slug)
         {
-            throw new NotImplementedException();
+            return productRepo.Exists(a=> a.Slug == slug);  
         }
     }
 }

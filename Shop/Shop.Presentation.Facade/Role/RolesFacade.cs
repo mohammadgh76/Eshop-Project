@@ -14,7 +14,7 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Shop.Presentation.Facade.Role
 {
-    internal class RolesFacade : IROleFacade
+    internal class RolesFacade : IRoleFacade
     {
         private readonly IMediator mediator;
 

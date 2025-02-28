@@ -1,4 +1,5 @@
 ﻿using Shop.Domain.UserAgg.Services;
+using Shop.Domain.UserAgg.UserRepo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,14 +10,21 @@ namespace Shop.Application.User.Services
 {
     public class DomainUserServices : IDomainUserService
     {
+        private readonly IUserRepo userRepo;
+
+        public DomainUserServices(IUserRepo userRepo)
+        {
+            this.userRepo = userRepo;
+        }
+
         public bool IsEmailExist(string email)
         {
-            throw new NotImplementedException();
+            return userRepo.Exists(s=> s.Email == email);
         }
 
         public bool PhoneNumberIsExist(string phoneNumber)
         {
-            throw new NotImplementedException();
+            return userRepo.Exists(s => s.PhoneNumber == phoneNumber);
         }
     }
 }

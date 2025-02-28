@@ -12,7 +12,7 @@ namespace Shop.Infrastructure.Persistent.EF
 {
     public class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : BaseEntity
     {
-        private readonly ShopContext Context;
+        protected readonly ShopContext Context;
         public BaseRepository(ShopContext context)
         {
             Context = context;
@@ -54,7 +54,7 @@ namespace Shop.Infrastructure.Persistent.EF
 
         public async Task<int> Save()
         {
-            return 0;
+            return await Context.SaveChangesAsync();
         }
 
         public void Update(TEntity entity)
