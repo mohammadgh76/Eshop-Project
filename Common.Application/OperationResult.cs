@@ -44,6 +44,14 @@
                 Message = ErrorMessage,
             };
         }
+        public static OperationResult Error(string message)
+        {
+            return new OperationResult()
+            {
+                Status = OperationResultStatus.Error,
+                Message = message,
+            };
+        }
         public static OperationResult NotFound(string message)
         {
             return new OperationResult()
@@ -58,14 +66,6 @@
             {
                 Status = OperationResultStatus.NotFound,
                 Message = NotFoundMessage,
-            };
-        }
-        public static OperationResult Error(string message)
-        {
-            return new OperationResult()
-            {
-                Status = OperationResultStatus.Error,
-                Message = message,
             };
         }
         public static OperationResult Error(string message, OperationResultStatus status)

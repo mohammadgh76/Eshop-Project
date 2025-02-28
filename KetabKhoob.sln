@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shop.Api", "Shop\Shop.Api\S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shop.Config", "Shop\Shop.Config\Shop.Config.csproj", "{45FFBCFA-CD49-4E1D-9534-C9E444A81FFD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.AspNetCore", "Shop\Common.AspNetCore\Common.AspNetCore.csproj", "{027BFD25-1DBC-4FA1-A55C-4EA34FCD086F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -75,6 +77,10 @@ Global
 		{45FFBCFA-CD49-4E1D-9534-C9E444A81FFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{45FFBCFA-CD49-4E1D-9534-C9E444A81FFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{45FFBCFA-CD49-4E1D-9534-C9E444A81FFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{027BFD25-1DBC-4FA1-A55C-4EA34FCD086F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027BFD25-1DBC-4FA1-A55C-4EA34FCD086F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{027BFD25-1DBC-4FA1-A55C-4EA34FCD086F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{027BFD25-1DBC-4FA1-A55C-4EA34FCD086F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -91,6 +97,7 @@ Global
 		{CD8C313C-DC48-4D8C-9298-205AEB8BE435} = {4F1195F5-E9BB-469D-9DE7-3B3249729B13}
 		{434CF62E-D12D-4727-8BC3-DCB3D170244C} = {CD8C313C-DC48-4D8C-9298-205AEB8BE435}
 		{45FFBCFA-CD49-4E1D-9534-C9E444A81FFD} = {4F1195F5-E9BB-469D-9DE7-3B3249729B13}
+		{027BFD25-1DBC-4FA1-A55C-4EA34FCD086F} = {49310E17-C935-4A59-86BC-3E42951B4843}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {CECE38C3-1420-41DC-83EC-AF0EA47980C9}

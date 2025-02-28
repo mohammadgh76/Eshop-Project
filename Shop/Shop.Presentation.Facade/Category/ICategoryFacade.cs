@@ -17,7 +17,7 @@ namespace Shop.Presentation.Facade.Category
     {
         Task<OperationResult> AddChild(AddChildCategoryCommand command);
         Task<OperationResult> Edit(EditCategoryCommand command);
-        Task<OperationResult> Create(CreateCategoryCommand command);
+        Task<OperationResult<long>> Create(CreateCategoryCommand command);
         Task<OperationResult> Remove(RemoveCategoryCommand command);
         Task<CetegoryDTO> GetById(long id);
         Task<List<SubCetegoryDTO>> GetByParentId(long ParentId);
