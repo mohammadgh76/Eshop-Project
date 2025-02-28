@@ -1,4 +1,5 @@
 ﻿using Common.Application;
+using Common.AspNetCore;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Category.AddChild;
@@ -8,12 +9,12 @@ using Shop.Application.Category.Remove;
 using Shop.Presentation.Facade.Category;
 using Shop.Query.Category.DTOs;
 using Shop.Query.Product.DTOs;
+using System.Net;
 
 namespace Shop.Api.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class CategoryController : ControllerBase
+
+    public class CategoryController : ApiController
     {
         private readonly ICategoryFacade categoryFacade;
 
@@ -23,20 +24,18 @@ namespace Shop.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<CetegoryDTO>>> Get()
+        public async Task<ApiResult<List<CetegoryDTO>>> Get()
         {
             var res = await categoryFacade.GetList();
-            return Ok(res);
+            return QueryResult(res); 
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateCategory(CreateCategoryCommand command)
+        public async Task<ApiResult<long>> CreateCategory(CreateCategoryCommand command)
         {
             var result = await categoryFacade.Create(command);
-            if (result.Status == OperationResultStatus.Success)
-                return Ok();
-            else
-                return BadRequest(result.Message);
+            var url = Url.Action("CreateCategoryById", "Category", new { id = result.Data }, Request.Scheme);
+            return CommandResult(result, url, HttpStatusCode.Created);
         }
 
         [HttpPut("EditCategory")]

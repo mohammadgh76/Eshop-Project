@@ -30,7 +30,7 @@ namespace Shop.Presentation.Facade.Category
             return mediator.Send(command);
         }
 
-        public Task<OperationResult> Create(CreateCategoryCommand command)
+        public Task<OperationResult<long>> Create(CreateCategoryCommand command)
         {
             return mediator.Send(command);
         }

@@ -25,8 +25,8 @@ namespace Shop.Domain.ProductAgg
         public long SubSubCategoryId { get; private set; }
         public string Slug { get; private set; }
         public SeoData SeoData { get; private set; }
-        public List<ProductImages> Images { get; private set; }
-        public List<ProductSpecification> Specifications { get; private set; }
+        public List<ProductImages> Images { get; private set; } = new List<ProductImages>();
+        public List<ProductSpecification> Specifications { get; private set; } = new List<ProductSpecification>();
 
 
         private Product()
@@ -48,6 +48,7 @@ namespace Shop.Domain.ProductAgg
             SubSubCategoryId = subSubCategoryId;
             Slug = slug;
             SeoData = seoData;
+            
         }
 
         public void Edit(

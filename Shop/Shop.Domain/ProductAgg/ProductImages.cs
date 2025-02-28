@@ -10,6 +10,10 @@ namespace Shop.Domain.ProductAgg
 {
     public class ProductImages : BaseEntity
     {
+        private ProductImages()
+        {
+            
+        }
         public ProductImages(long prpductId, string imagename, int sequence)
         {
             NullOrEmptyDomainDataException.CheckString(imagename,nameof(imagename));

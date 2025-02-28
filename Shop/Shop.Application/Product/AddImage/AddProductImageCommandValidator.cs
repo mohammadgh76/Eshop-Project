@@ -3,9 +3,9 @@ using FluentValidation;
 
 namespace Shop.Application.Product.AddImage
 {
-    public class AddOrderImageCommandValidator: AbstractValidator<AddOrderImageCommand>
+    public class AddProductImageCommandValidator: AbstractValidator<AddProductImageCommand>
     {
-        public AddOrderImageCommandValidator()
+        public AddProductImageCommandValidator()
         {
             RuleFor(role => role.ImageName).NotNull().NotEmpty().JustImageFile();
 

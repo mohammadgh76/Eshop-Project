@@ -9,5 +9,5 @@ using System.Threading.Tasks;
 
 namespace Shop.Application.Category.Create
 {
-    public record CreateCategoryCommand(string title, string slug, SeoData SeoData) : IBaseCommand;
+    public record CreateCategoryCommand(string title, string slug, SeoData SeoData) : IBaseCommand<long>;
 }
