@@ -26,7 +26,7 @@ namespace Shop.Presentation.Facade.Product
             this.mediator = mediator;
         }
 
-        public Task<OperationResult> AddImage(AddOrderImageCommand command)
+        public Task<OperationResult> AddImage(AddProductImageCommand command)
         {
             return mediator.Send(command);
         }
@@ -59,7 +59,7 @@ namespace Shop.Presentation.Facade.Product
 
         }
 
-        public Task<OperationResult> RemoveImages(RemoveOrderImageCommand command)
+        public Task<OperationResult> RemoveImages(RemoveProductImageCommand command)
         {
             return mediator.Send(command);
         }

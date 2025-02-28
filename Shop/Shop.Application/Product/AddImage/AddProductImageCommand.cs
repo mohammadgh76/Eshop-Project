@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace Shop.Application.Product.AddImage
 {
-    public class AddOrderImageCommand : IBaseCommand
+    public class AddProductImageCommand : IBaseCommand
     {
-        public AddOrderImageCommand(IFormFile imageName, long productId, int sequence)
+        public AddProductImageCommand(IFormFile imageName, long productId, int sequence)
         {
             ImageName = imageName;
             ProductId = productId;

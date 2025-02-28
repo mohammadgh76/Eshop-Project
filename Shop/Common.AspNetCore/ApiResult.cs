@@ -25,6 +25,7 @@
         BadRequest = 3,
         LogicErrore = 4,
         UnAuthorized = 5,
+        ServerError = 6,
 
     }
 }

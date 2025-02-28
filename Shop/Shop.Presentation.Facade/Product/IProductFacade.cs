@@ -19,10 +19,10 @@ namespace Shop.Presentation.Facade.Product
 {
     public interface IProductFacade
     {
-        Task<OperationResult> AddImage(AddOrderImageCommand command);
+        Task<OperationResult> AddImage(AddProductImageCommand command);
         Task<OperationResult> Create(CreateProductCommand command);
         Task<OperationResult> Edit(EditProductCommand command);
-        Task<OperationResult> RemoveImages(RemoveOrderImageCommand command);
+        Task<OperationResult> RemoveImages(RemoveProductImageCommand command);
 
         Task<ProductDto> GetById(long id);
         Task<ProductFilterResult> GetByFilter(ProductDataParams @params);

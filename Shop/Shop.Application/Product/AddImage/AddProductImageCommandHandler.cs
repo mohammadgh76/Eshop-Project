@@ -4,18 +4,18 @@ using Shop.Application._Utilities;
 using Shop.Domain.ProductAgg;
 using Shop.Domain.ProductAgg.ProductRepo;
 
-namespace Shop.Application.Product.RemoveImage
+namespace Shop.Application.Product.AddImage
 {
-    internal class RemoveOrderImageCommandHandler : IBaseCommandHandler<RemoveOrderImageCommand>
+    internal class AddProductImageCommandHandler : IBaseCommandHandler<AddProductImageCommand>
     {
         private readonly IProductRepo productRepo;
         private readonly ILocalFileService localFileService;
-        public RemoveOrderImageCommandHandler(IProductRepo productRepo, ILocalFileService localFileService)
+        public AddProductImageCommandHandler(IProductRepo productRepo, ILocalFileService localFileService)
         {
             this.productRepo = productRepo;
             this.localFileService = localFileService;
         }
-        public async Task<OperationResult> Handle(RemoveOrderImageCommand request, CancellationToken cancellationToken)
+        public async Task<OperationResult> Handle(AddProductImageCommand request, CancellationToken cancellationToken)
         {
             var product = await productRepo.GetTracking(request.ProductId);
             if (product == null)
@@ -23,10 +23,11 @@ namespace Shop.Application.Product.RemoveImage
                 return OperationResult.NotFound();
             }
 
-            string name = product.RemoveImages(request.ImageId);
-            await productRepo.Save();
-            localFileService.DeleteFile(Directories.ProductImagesLocalAddress, name);
+            var imagname = await localFileService.SaveFileAndGenerateName(request.ImageName, Directories.ProductImagesGallery);
+            var productImg = new ProductImages(request.ProductId, imagname, request.Sequence);
 
+            product.AddImages(productImg);
+            await productRepo.Save();
             return OperationResult.Success();
         }
     }

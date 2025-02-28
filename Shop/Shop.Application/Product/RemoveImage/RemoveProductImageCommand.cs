@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Http;
 
 namespace Shop.Application.Product.RemoveImage
 {
-    public class RemoveOrderImageCommand : IBaseCommand
+    public class RemoveProductImageCommand : IBaseCommand
     {
-        public RemoveOrderImageCommand(long imageId, long productId)
+        public RemoveProductImageCommand(long imageId, long productId)
         {
             ImageId = imageId;
             ProductId = productId;
