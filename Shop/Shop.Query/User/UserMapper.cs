@@ -22,10 +22,10 @@ namespace Shop.Query.User
                 Family = user.Family,
                 Gender = user.Gender,
                 Password = user.Password,
-                PhoneNumber = user.PhoneNumber,
+                PhoneNumber = user.PhoneNumber, IsActive = user.IsActive,
                 Roles = user.Roles.Select(s => new UserRoleDTO()
                 {
-                     RoleId = s.Id,
+                     RoleId = s.RoleId,
                      Tilte = ""
                 }).ToList(),
             };

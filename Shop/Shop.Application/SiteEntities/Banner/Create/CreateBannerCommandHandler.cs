@@ -20,7 +20,7 @@ namespace Shop.Application.SiteEntities.Banner.Create
         {
             var imagename = await localService.SaveFileAndGenerateName(request.ImageFile, Directories.BannerImages);
 
-            var banner = new Shop.Domain.SiteEntites.Banner(request.Link, imagename, request.possition);
+            var banner = new Shop.Domain.SiteEntites.Banner(request.Link, imagename, request.Possition);
 
             await bannerRepo.Add(banner);
             await bannerRepo.Save();

@@ -42,6 +42,21 @@ namespace Shop.Infrastructure.Persistent.EF.UserAgg
 
             #region User Aggregat Childs Mapping
 
+            builder.OwnsMany(b => b.Tokens, op =>
+            {
+                op.HasKey(op => op.Id);
+                op.ToTable("Tokens", "User");
+
+                op.Property(a => a.JwtHashedToken)
+                .   IsRequired().HasMaxLength(250);
+
+                op.Property(a => a.JwtHashedTokenRefreshToken)
+                    .IsRequired().HasMaxLength(250);
+
+                op.Property(a => a.Device)
+                    .IsRequired().HasMaxLength(100);
+            });
+
             builder.OwnsMany(b => b.Addresses, op =>
             {
                 op.ToTable("Addresses", "User");

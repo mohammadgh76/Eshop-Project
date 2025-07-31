@@ -29,13 +29,13 @@ namespace Shop.Application.User.Edit
             var oldAvatar = user.AvatarName;
             user.Edit(request.Name, request.Family, request.PhoneNumber, request.Email, request.Gender, domainUserService);
 
-            if (request.userAvatar != null)
+            if (request.Avatar != null)
             {
-                string userAvatar = await localFileService.SaveFileAndGenerateName(request.userAvatar, Directories.UserAvatars);
+                string userAvatar = await localFileService.SaveFileAndGenerateName(request.Avatar, Directories.UserAvatars);
                 user.SetAvatarName(userAvatar);
             }
 
-            DeletePrevoisAvatar(request.userAvatar, oldAvatar);
+            DeletePrevoisAvatar(request.Avatar, oldAvatar);
 
             await userRepo.Save();
             return OperationResult.Success();

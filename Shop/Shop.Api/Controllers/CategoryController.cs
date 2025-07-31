@@ -1,5 +1,6 @@
 ﻿using Common.Application;
 using Common.AspNetCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Category.AddChild;
@@ -14,6 +15,7 @@ using System.Net;
 namespace Shop.Api.Controllers
 {
 
+    [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Category_ManageMent)]
     public class CategoryController : ApiController
     {
         private readonly ICategoryFacade categoryFacade;
@@ -23,6 +25,7 @@ namespace Shop.Api.Controllers
             this.categoryFacade = categoryFacade;
         }
 
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Category_ManageMent)]
         [HttpGet]
         public async Task<ApiResult<List<CetegoryDTO>>> Get()
         {

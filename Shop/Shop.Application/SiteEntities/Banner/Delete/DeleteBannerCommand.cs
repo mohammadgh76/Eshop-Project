@@ -1,0 +1,13 @@
+﻿using Common.Application;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Shop.Application.SiteEntities.Banner.Delete
+{
+    public record DeleteBannerCommand(long Id) : IBaseCommand
+    {
+    }
+}

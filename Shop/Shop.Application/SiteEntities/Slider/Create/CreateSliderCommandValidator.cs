@@ -16,7 +16,7 @@ namespace Shop.Application.SiteEntities.Slider.Create
                 .NotEmpty()
                 .WithMessage(ValidationMessages.required("Link"));
 
-            RuleFor(r => r.Tilte)
+            RuleFor(r => r.Title)
                 .NotNull()
                 .NotEmpty()
                 .WithMessage(ValidationMessages.required("tilte"));

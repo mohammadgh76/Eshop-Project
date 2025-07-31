@@ -1,15 +1,24 @@
 ﻿using Common.Application;
+using Common.Application.SecurityUtil;
 using MediatR;
 using Shop.Application.User.AddAddress;
+using Shop.Application.User.AddToken;
+using Shop.Application.User.ChangePassword;
 using Shop.Application.User.ChargeWallet;
 using Shop.Application.User.Create;
 using Shop.Application.User.DeleteAddress;
 using Shop.Application.User.Edit;
+using Shop.Application.User.EditAddress;
 using Shop.Application.User.Register;
+using Shop.Application.User.RemoveToken;
+using Shop.Application.User.ReNewToken;
 using Shop.Query.User.DTOs;
 using Shop.Query.User.GetbyFilter;
 using Shop.Query.User.GetById;
 using Shop.Query.User.GetByPhonnember;
+using Shop.Query.User.UserTokens.DTOs;
+using Shop.Query.User.UserTokens.GetByJwtToken;
+using Shop.Query.User.UserTokens.GetByRefreahToken;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,6 +84,46 @@ namespace Shop.Presentation.Facade.User
 
         }
 
+        public Task<OperationResult> EditAdress(EditAddressCommand command)
+        {
+            return mediator.Send(command);
+        }
 
+        public Task<OperationResult> AddUserTokens(AddTokenCommand command)
+        {
+            return mediator.Send(command);
+        }
+
+        public Task<UserTokenDto> GetUserRefreshTokenDto(string refreshToken)
+        {
+            var HashRefreshToken = Sha256Hasher.Hash(refreshToken);
+            return mediator.Send(new GetUserTokenByRefreshTokenQuery(HashRefreshToken));
+        }
+
+        public Task<OperationResult> ReNewToken(ReNewTokenCommand command)
+        {
+            return mediator.Send(command);
+        }
+
+        public Task<UserTokenDto> GetUserTokenDto(string JwtToken)
+        {
+            var HashJwtToken = Sha256Hasher.Hash(JwtToken);
+            return mediator.Send(new GetUserTokenByJwtQuery(HashJwtToken));
+        }
+
+        public async Task<OperationResult> RemoveToken(RemoveTokenCommand removeToken)
+        {
+            var result = await mediator.Send(removeToken);
+
+            if (result.Status != OperationResultStatus.Success)
+                return OperationResult.Error();
+
+            return OperationResult.Success();
+        }
+
+        public async Task<OperationResult> ChangePassword(ChangePasswordCommand command)
+        {
+            return await mediator.Send(command);
+        }
     }
 }

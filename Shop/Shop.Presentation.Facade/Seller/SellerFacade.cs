@@ -4,9 +4,13 @@ using Shop.Application.Seller.AddInventory;
 using Shop.Application.Seller.Create;
 using Shop.Application.Seller.Edit;
 using Shop.Application.Seller.EditInventory;
+using Shop.Domain.SellerAgg;
 using Shop.Query.Seller.DTOs;
 using Shop.Query.Seller.GetByFilter;
 using Shop.Query.Seller.GetById;
+using Shop.Query.Seller.GetSellerByUserId;
+using Shop.Query.Seller.Invantories.GetById;
+using Shop.Query.Seller.Invantories.GetLists;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,9 +49,25 @@ namespace Shop.Presentation.Facade.Seller
             return mediator.Send(command);
         }
 
+        public Task<List<InventoryDTO>> GetInventories(long SellerId)
+        {
+            return mediator.Send(new GetInventoryListsQuery(SellerId));
+        }
+
+        public Task<InventoryDTO> GetInventoryById(long inventoryId)
+        {
+            return mediator.Send(new GetInventoryByIdQuery(inventoryId));
+
+        }
+
         public Task<SellerFilterResult> GetSellerByFilter(SellerFilterParams @params)
         {
             return mediator.Send(new GetSellersByFilter(@params));
+        }
+
+        public Task<SellerDTO> GetSellerByUserId(long userId)
+        {
+            return mediator.Send(new GetSellerByUserIdQuery(userId));
         }
 
         public Task<SellerDTO> GetSellerDTO(long id)

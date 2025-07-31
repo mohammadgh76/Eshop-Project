@@ -6,18 +6,10 @@ namespace Shop.Application.SiteEntities.Banner.Edit
 {
     public class EditBannerCommand : IBaseCommand
     {
-        public EditBannerCommand(long bannerId, string link, IFormFile imageFile, Possition possition)
-        {
-            BannerId = bannerId;
-            Link = link;
-            ImageFile = imageFile;
-            this.possition = possition;
-        }
-
-        public long BannerId { get; set; }
-        public string Link { get; private set; }
-        public IFormFile ImageFile { get; private set; }
-        public Possition possition { get; private set; }
+        public long Id { get; set; }
+        public string Link { get;  set; }
+        public IFormFile ImageFile { get;  set; }
+        public Possition Possition { get;  set; }
     }
 
 }

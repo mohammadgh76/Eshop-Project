@@ -1,4 +1,5 @@
 ﻿using Common.Application;
+using Common.Application.SecurityUtil;
 using Shop.Domain.UserAgg.Services;
 using Shop.Domain.UserAgg.UserRepo;
 
@@ -17,7 +18,8 @@ namespace Shop.Application.User.Register
 
         public async Task<OperationResult> Handle(UserRegisterCommand request, CancellationToken cancellationToken)
         {
-            var user = Domain.UserAgg.User.RegisterUser(request.email, request.phonnumber,request.password, domainUserService);
+            string HashedPass = Sha256Hasher.Hash(request.password);
+            var user = Domain.UserAgg.User.RegisterUser(request.email, request.phonnumber, HashedPass, domainUserService);
 
             await userRepo.Add(user);
             await userRepo.Save();

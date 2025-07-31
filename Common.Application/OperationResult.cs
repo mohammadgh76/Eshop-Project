@@ -26,6 +26,17 @@
                 Data = default(TData),
             };
         }
+
+        public static OperationResult<TData> Error(string msg = "")
+        {
+            return new OperationResult<TData>()
+            {
+                Status = OperationResultStatus.Error,
+                Title = "مشکلی در یافتن اطلاعات رخ داده است",
+                Data = default(TData),
+                 Message = msg
+            };
+        }
     }
     public class OperationResult
     {

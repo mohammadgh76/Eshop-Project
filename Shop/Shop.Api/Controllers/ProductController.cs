@@ -1,4 +1,5 @@
 ﻿using Common.AspNetCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Product.AddImage;
@@ -19,6 +20,7 @@ namespace Shop.Api.Controllers
             this.productFacade = productFacade;
         }
 
+        [AllowAnonymous]
         [HttpGet("GetProductsByFilter")]
         public async Task<ApiResult<ProductFilterResult>> GetProducts([FromQuery]ProductDataParams productDataParams)
         {
@@ -26,6 +28,7 @@ namespace Shop.Api.Controllers
             return QueryResult(res);
         }
 
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
         [HttpGet("GetProduct {id}")]
         public async Task<ApiResult<ProductDto>> GetProduct(long id)
         {
@@ -39,7 +42,7 @@ namespace Shop.Api.Controllers
             var res = await productFacade.GetBySlug(Slug);
             return QueryResult(res);
         }
-
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
         [HttpPost("CreateProduct")]
         public async Task<ApiResult> CreateProduct(CreateProductCommand command)
         {
@@ -47,6 +50,7 @@ namespace Shop.Api.Controllers
             return CommandResult(res);
         }
 
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
         [HttpPut("EditProduct")]
         public async Task<ApiResult> EditProduct([FromForm] EditProductCommand command)
         {
@@ -54,13 +58,14 @@ namespace Shop.Api.Controllers
             return CommandResult(res);
         }
 
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
         [HttpPost("AddImage")]
         public async Task<ApiResult> AddImage([FromForm] AddProductImageCommand command)
         {
             var res = await productFacade.AddImage(command);
             return CommandResult(res);
         }
-
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
         [HttpDelete("RemoveImage")]
         public async Task<ApiResult> RemoveImage(RemoveProductImageCommand command)
         {

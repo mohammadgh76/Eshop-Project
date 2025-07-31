@@ -28,6 +28,7 @@ namespace Shop.Presentation.Facade
             services.AddScoped<ISellerFacade, SellerFacade>();
             services.AddScoped<IBannerFacade, BannerFacade>();
             services.AddScoped<IUserFacade, UserFacade>();
+            services.AddScoped<IUserAdressFacade, UserAdressFacade>();
             services.AddScoped<ISliderFacade, SliderFacade>();
         }
     }

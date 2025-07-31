@@ -18,9 +18,9 @@ namespace Shop.Application.SiteEntities.Slider.Create
 
         public async Task<OperationResult> Handle(CreateSliderCommand request, CancellationToken cancellationToken)
         {
-            var imagename = await localService.SaveFileAndGenerateName(request.ImageFile, Directories.BannerImages);
+            var imagename = await localService.SaveFileAndGenerateName(request.ImageFile, Directories.SliderImages);
 
-            var slider = new Shop.Domain.SiteEntites.Slider(request.Link, imagename, request.Tilte);
+            var slider = new Shop.Domain.SiteEntites.Slider(request.Link, imagename, request.Title);
 
             await sliderRepo.Add(slider);
             await sliderRepo.Save();

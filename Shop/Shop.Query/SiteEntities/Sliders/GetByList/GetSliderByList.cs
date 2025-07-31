@@ -7,9 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Shop.Query.SiteEntities.Sliders.GetByLis
+namespace Shop.Query.SiteEntities.Sliders.GetByList
 {
-    public class GetSliderByList : IBaseQuery<List<SliderDTO>>    
+    public class GetSliderByList : IBaseQuery<List<SliderDTO>>
     {
     }
 }

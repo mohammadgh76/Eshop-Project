@@ -11,7 +11,7 @@ namespace Shop.Domain.SiteEntites
     public class Slider : BaseEntity
     {
 
-        public string  Title { get;private set; }
+        public string Title { get; private set; }
         public string ImageName { get; private set; }
         public string Link { get; private set; }
         public Slider(string title, string imageName, string link)

@@ -22,9 +22,10 @@ namespace Shop.Query.Comment.DTOs
 
     public class CommentFilterParam : BaseFilterParam
     {
+        public long  ProductId { get; set; }
         public long? UserId { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateTime StartDate { get; set; } 
+        public DateTime EndDate { get; set; } 
         public CommentStaus CommentStaus { get; set; }
 
     }

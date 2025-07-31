@@ -17,7 +17,7 @@ namespace Shop.Application.SiteEntities.Banner.Edit
         }
         public async Task<OperationResult> Handle(EditBannerCommand request, CancellationToken cancellationToken)
         {
-            var banner = await bannerRepo.GetTracking(request.BannerId);
+            var banner = await bannerRepo.GetTracking(request.Id);
             if (banner == null) 
             {
                 return OperationResult.NotFound();
@@ -30,7 +30,7 @@ namespace Shop.Application.SiteEntities.Banner.Edit
                 
             }
 
-            banner.Edit(request.Link, imagename, request.possition);
+            banner.Edit(request.Link, imagename, request.Possition);
             await bannerRepo.Save();
             return OperationResult.Success();
         }

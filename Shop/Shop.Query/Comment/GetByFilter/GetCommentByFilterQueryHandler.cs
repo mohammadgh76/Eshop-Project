@@ -7,6 +7,10 @@ namespace Shop.Query.Comment.GetByFilter
 {
     public class GetCommentByFilterQueryHandler : IBaseQueryHandler<GetCommentByFilterQuery, CommentFilterResult>
     {
+        private GetCommentByFilterQueryHandler()
+        {
+            
+        }
         private readonly ShopContext shopContext;
 
         public GetCommentByFilterQueryHandler(ShopContext shopContext)
@@ -16,9 +20,10 @@ namespace Shop.Query.Comment.GetByFilter
 
         public async Task<CommentFilterResult> Handle(GetCommentByFilterQuery request, CancellationToken cancellationToken)
         {
+
             var @params = request.Filterparam;
             var result = shopContext.Comments.OrderBy(a => a.CreationDate).AsQueryable();
-
+  
             if (@params.CommentStaus != null)
             {
               result = result.Where(a => a.Staus == @params.CommentStaus);
@@ -29,21 +34,24 @@ namespace Shop.Query.Comment.GetByFilter
                 result = result.Where(a => a.UserId == @params.UserId);
             }
 
-            if (@params.StartDate != null)
+            if (@params.StartDate.Date != null)
             {
                 result = result.Where(a => a.CreationDate.Date >= @params.StartDate.Date);
             }
 
-            if (@params.EndDate != null)
+            if (@params.EndDate.Date != null)
             {
                 result = result.Where(a => a.CreationDate.Date <= @params.EndDate.Date);
             }
+
+            if (@params.ProductId != null)
+                result = result.Where(r => r.UserId == @params.ProductId);
 
 
             var skip = (@params.PageId -1) * @params.Take;
             var model = new CommentFilterResult()
             {
-                Data = await result.Skip(skip).Take(@params.Take).Select(a => a.Map()).ToListAsync(),
+                Data = await result.Skip(skip).Take(@params.Take).Select(a => a.MapFilterComment()).ToListAsync(),
                 FilterParam = request.Filterparam
             };
 

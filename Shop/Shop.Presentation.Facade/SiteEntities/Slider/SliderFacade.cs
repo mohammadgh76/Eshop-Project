@@ -1,10 +1,12 @@
 ﻿using Common.Application;
 using MediatR;
 using Shop.Application.SiteEntities.Slider.Create;
+using Shop.Application.SiteEntities.Slider.Delete;
 using Shop.Application.SiteEntities.Slider.Edit;
+using Shop.Query.SiteEntities.Banners.GetByList;
 using Shop.Query.SiteEntities.Sliders.DTos;
 using Shop.Query.SiteEntities.Sliders.GetById;
-using Shop.Query.SiteEntities.Sliders.GetByLis;
+using Shop.Query.SiteEntities.Sliders.GetByList;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,6 +27,11 @@ namespace Shop.Presentation.Facade.SiteEntities.Slider
         public Task<OperationResult> Create(CreateSliderCommand command)
         {
             return mediator.Send(command);
+        }
+
+        public Task<OperationResult> DeleteSlider(long sliderId)
+        {
+            return mediator.Send(new DeleteSliderCommand(sliderId));
         }
 
         public Task<OperationResult> Edit(EditSliderCommand command)

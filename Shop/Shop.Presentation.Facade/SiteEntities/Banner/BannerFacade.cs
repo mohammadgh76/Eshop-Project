@@ -1,10 +1,11 @@
 ﻿using Common.Application;
 using MediatR;
 using Shop.Application.SiteEntities.Banner.Create;
+using Shop.Application.SiteEntities.Banner.Delete;
 using Shop.Application.SiteEntities.Banner.Edit;
 using Shop.Query.SiteEntities.Banners.DTOs;
 using Shop.Query.SiteEntities.Banners.GetById;
-using Shop.Query.SiteEntities.Banners.GetByLis;
+using Shop.Query.SiteEntities.Banners.GetByList;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +29,11 @@ namespace Shop.Presentation.Facade.SiteEntities.Banner
             return mediator.Send(command);
         }
 
+        public Task<OperationResult> DeleteBanner(long id)
+        {
+            return mediator.Send(new DeleteBannerCommand(id));
+        }
+
         public Task<OperationResult> Edit(EditBannerCommand command)
         {
             return mediator.Send(command);
@@ -40,7 +46,7 @@ namespace Shop.Presentation.Facade.SiteEntities.Banner
 
         public Task<List<BannerDTO>> GetByList()
         {
-            return mediator.Send(new GetSliderByList());
+            return mediator.Send(new GetBannerByList());
 
         }
     }

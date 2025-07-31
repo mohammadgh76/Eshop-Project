@@ -1,5 +1,6 @@
 ﻿using Common.Application;
 using Common.Application.FileUtil.Interfaces;
+using Microsoft.AspNetCore.Http;
 using Shop.Application._Utilities;
 using Shop.Domain.SiteEntites.SiteEntiteisRepo;
 
@@ -17,23 +18,27 @@ namespace Shop.Application.SiteEntities.Slider.Edit
         }
         public async Task<OperationResult> Handle(EditSliderCommand request, CancellationToken cancellationToken)
         {
-            var slider = await sliderRepo.GetTracking(request.SliderrId);
-            if (slider == null) 
-            {
+            var slider = await sliderRepo.GetTracking(request.Id);
+            if (slider == null)
                 return OperationResult.NotFound();
-            }
+            var imageName = slider.ImageName;
+            var oldImage = slider.ImageName;
+            if (request.ImageFile != null)
+                imageName = await localService
+                    .SaveFileAndGenerateName(request.ImageFile, Directories.SliderImages);
 
-            string imagename = slider.ImageName;
-            if (request.ImageFile is not null)
-            {
-             imagename = await localService.SaveFileAndGenerateName(request.ImageFile, Directories.BannerImages);
-                
-            }
+            slider.Edit(request.Title, imageName, request.Link);
 
-            slider.Edit(request.Link, imagename, request.Tilte);
             await sliderRepo.Save();
+            DeleteOldImage(request.ImageFile, oldImage);
             return OperationResult.Success();
         }
+
+        private void DeleteOldImage(IFormFile? imageFile, string oldImage)
+        {
+            if (imageFile != null)
+                localService.DeleteFile(Directories.SliderImages, oldImage);
+        }
+    }
     }
 
-}

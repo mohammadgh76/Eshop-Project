@@ -9,5 +9,6 @@ namespace Shop.Domain.SiteEntites.SiteEntiteisRepo
 {
     public interface IBannerRepo : IBaseRepository<Banner>
     {
+        Task Delete(Banner banner);
     }
 }
