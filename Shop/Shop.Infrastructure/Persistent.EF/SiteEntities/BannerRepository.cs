@@ -13,5 +13,10 @@ namespace Shop.Infrastructure.Persistent.EF.SiteEntities
         public BannerRepository(ShopContext context) : base(context)
         {
         }
+
+        public async Task Delete(Banner banner)
+        {
+           Context.Banners.Remove(banner);
+        }
     }
 }

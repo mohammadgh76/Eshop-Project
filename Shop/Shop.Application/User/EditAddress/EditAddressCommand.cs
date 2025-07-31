@@ -25,8 +25,8 @@ namespace Shop.Application.User.EditAddress
             NationalCode = nationalCode;
         }
 
-        public long AddressId { get; set; }
-        public long UserId { get; internal set; }
+        public long AddressId { get;private set; }
+        public long UserId { get; set; }
         public string Shire { get; private set; }
         public string City { get; private set; }
         public string PostalCode { get; private set; }

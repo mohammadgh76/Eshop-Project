@@ -23,11 +23,13 @@ namespace Shop.Infrastructure.Persistent.Dapper
         }
 
         public string Inventories => "[Seller].Inventories";
+        public string Adresses => "[User].Addresses";
+
         public string orderItems => "[Order].Items";
         public string products => "[Product].Products";
 
         public string sellers => "[Seller].Sellers";
 
-
+        public object Tokens => "[User].Tokens";
     }
 }

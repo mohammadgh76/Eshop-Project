@@ -20,8 +20,13 @@ namespace Shop.Presentation.Facade.Seller
         Task<OperationResult> Edit(EditSellerCommand command);
         Task<OperationResult> EditInventory(EditInventoryCommand command);
 
+
         Task<SellerDTO> GetSellerDTO(long id);
         Task<SellerFilterResult> GetSellerByFilter(SellerFilterParams @params);
+        Task<SellerDTO> GetSellerByUserId(long userId);
+        Task<InventoryDTO> GetInventoryById(long inventoryId);
+        Task<List<InventoryDTO>> GetInventories(long SellerId);
+
 
 
     }

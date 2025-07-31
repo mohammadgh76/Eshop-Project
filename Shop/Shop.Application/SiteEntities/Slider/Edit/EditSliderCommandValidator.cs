@@ -18,6 +18,11 @@ namespace Shop.Application.SiteEntities.Slider.Edit
                 .NotEmpty()
                 .WithMessage(ValidationMessages.required("Link"));
 
+            RuleFor(r => r.Title)
+                .NotNull()
+                .NotEmpty()
+                .WithMessage(ValidationMessages.required("Title"));
+
         }
     }
 

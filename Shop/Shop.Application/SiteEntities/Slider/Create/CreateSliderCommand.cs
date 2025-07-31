@@ -11,16 +11,20 @@ namespace Shop.Application.SiteEntities.Slider.Create
 {
     public class CreateSliderCommand: IBaseCommand
     {
-        public CreateSliderCommand(string link, IFormFile imagefile, string tilte)
-        {
-            Link = link;
-            ImageFile = imagefile;
-            Tilte = tilte;
-        }
-
-        public string Link { get; private set; }
-        public IFormFile ImageFile { get; private set; }
-        public string Tilte { get; private set; }
+        //public CreateSliderCommand(string link, IFormFile imagefile, string tilte)
+        //{
+        //    Link = link;
+        //    ImageFile = imagefile;
+        //    Tilte = tilte;
+        //}
+        //public CreateSliderCommand()
+        //{
+            
+        //}
+        public string Title { get;  set; }
+        public IFormFile ImageFile { get; set; }
+        public string Link { get;  set; }
+        
     }
 
 }

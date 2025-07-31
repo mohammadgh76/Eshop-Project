@@ -19,11 +19,11 @@ namespace Shop.Application.User.Edit
                 .WithMessage(ValidationMessages.required("email"));
 
 
-            RuleFor(r => r.Password)
-                .NotNull()
-                .NotEmpty()
-                .MinimumLength(8)
-                .WithMessage(ValidationMessages.required("password"));
+            //RuleFor(r => r.Password)
+            //    .NotNull()
+            //    .NotEmpty()
+            //    .MinimumLength(8)
+            //    .WithMessage(ValidationMessages.required("password"));
 
 
             RuleFor(r => r.Gender)
@@ -31,7 +31,7 @@ namespace Shop.Application.User.Edit
                 .NotEmpty()
                 .WithMessage(ValidationMessages.required("gender"));
 
-            RuleFor(r => r.userAvatar)
+            RuleFor(r => r.Avatar)
                 .NotNull()
                 .NotEmpty()
                 .WithMessage(ValidationMessages.required("avatar"));

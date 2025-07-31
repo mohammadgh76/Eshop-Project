@@ -17,7 +17,7 @@ namespace Shop.Application.User.Create
 
         public async Task<OperationResult> Handle(CreateUserCommand request, CancellationToken cancellationToken)
         {
-            string HashedPass = PasswordHelper.EncodePasswordMd5(request.Password);
+            string HashedPass = Sha256Hasher.Hash(request.Password);
             var user = new Domain.UserAgg.User(
                 request.Name, request.Family, 
                 request.PhoneNumber, request.Email

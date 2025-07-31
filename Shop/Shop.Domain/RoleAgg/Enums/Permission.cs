@@ -4,6 +4,11 @@
     {
         PanelAdmin,
         EditProfile,
-        ChangePassword
+        ChangePassword,
+        Comment_Managment_User,
+        Comment_Managment_Admin,
+        User_Order_Managment,
+        Category_ManageMent
+
     }
 }

@@ -3,6 +3,7 @@ using MediatR;
 using Shop.Application.Order.AddItem;
 using Shop.Application.Order.CheckOut;
 using Shop.Application.Order.DecreaseOrderItemCount;
+using Shop.Application.Order.DeletItem;
 using Shop.Application.Order.IncreaseOrderItemCounts;
 using Shop.Query.Order.DTOs;
 using Shop.Query.Order.GetByFilter;
@@ -41,9 +42,9 @@ namespace Shop.Presentation.Facade.Order
             return mediator.Send(command);
         }
 
-        public Task<OperationResult> DeleteItem(RemoteCertificateValidationCallback command)
+        public Task<OperationResult> DeleteItem(RemoveItemCommand command)
         {
-            throw new NotImplementedException();
+            return mediator.Send(command);
         }
 
         public Task<OrderFilterResult> GetByFilter(OrderFilterParams @params)

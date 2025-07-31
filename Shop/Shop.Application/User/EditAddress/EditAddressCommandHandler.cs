@@ -17,7 +17,7 @@ namespace Shop.Application.User.EditAddress
         public async Task<OperationResult> Handle(EditAddressCommand request, CancellationToken cancellationToken)
         {
             var currentuser = await userRepo.GetTracking(request.UserId);
-            if (currentuser == null)
+            if (currentuser.Addresses == null)
             {
                 return OperationResult.NotFound();
             }

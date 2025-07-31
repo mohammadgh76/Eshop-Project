@@ -18,6 +18,7 @@ namespace Shop.Query.User.DTOs
         public string Email { get; set; }
         public string Password { get; set; }
         public string AvatarName { get; set; }
+        public bool IsActive { get; set; }
         public Gender Gender { get; set; }
         public List<UserRoleDTO> Roles { get; set; }
     }

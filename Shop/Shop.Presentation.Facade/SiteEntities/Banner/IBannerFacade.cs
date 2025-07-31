@@ -14,7 +14,7 @@ namespace Shop.Presentation.Facade.SiteEntities.Banner
     {
         Task<OperationResult> Create(CreateBannerCommand command);
         Task<OperationResult> Edit(EditBannerCommand command);
-
+        Task<OperationResult> DeleteBanner(long id);
         Task<BannerDTO> GetById(long id);
         Task<List<BannerDTO>> GetByList();
 

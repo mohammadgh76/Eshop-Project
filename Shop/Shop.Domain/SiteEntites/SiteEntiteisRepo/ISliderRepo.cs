@@ -9,5 +9,7 @@ namespace Shop.Domain.SiteEntites.SiteEntiteisRepo
 {
     public interface ISliderRepo : IBaseRepository<Slider>
     {
+        void Delete(Slider slider);
+
     }
 }

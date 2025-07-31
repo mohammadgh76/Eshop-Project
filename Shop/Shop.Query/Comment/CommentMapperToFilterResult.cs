@@ -21,6 +21,24 @@ namespace Shop.Query.Comment
                 Staus = comment.Staus,
                 Text = comment.Text,
                 DateTime = comment.CreationDate,
+                
+                   
+            };
+        }
+
+        public static CommentDTO MapFilterComment(this Domain.CommentAgg.Comment comment)
+        {
+            if (comment == null)
+                return null;
+            return new CommentDTO()
+            {
+                Id = comment.Id,
+                DateTime = comment.CreationDate,
+                Staus = comment.Staus,
+                UserId = comment.UserId,
+                ProductId = comment.ProductId,
+                Text = comment.Text,
+
             };
         }
     }

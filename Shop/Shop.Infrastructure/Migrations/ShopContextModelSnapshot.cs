@@ -279,6 +279,9 @@ namespace Shop.Infrastructure.Migrations
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .HasMaxLength(80)
                         .HasColumnType("nvarchar(80)");
@@ -642,7 +645,7 @@ namespace Shop.Infrastructure.Migrations
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
 
-                            b1.Property<int>("Permission")
+                            b1.Property<int>("PermissionRole")
                                 .HasColumnType("int");
 
                             b1.HasKey("RoleId", "Id");
@@ -704,6 +707,48 @@ namespace Shop.Infrastructure.Migrations
 
             modelBuilder.Entity("Shop.Domain.UserAgg.User", b =>
                 {
+                    b.OwnsMany("Shop.Domain.UserAgg.UserToken", "Tokens", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
+
+                            b1.Property<string>("Device")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)");
+
+                            b1.Property<string>("JwtHashedToken")
+                                .IsRequired()
+                                .HasMaxLength(250)
+                                .HasColumnType("nvarchar(250)");
+
+                            b1.Property<string>("JwtHashedTokenRefreshToken")
+                                .IsRequired()
+                                .HasMaxLength(250)
+                                .HasColumnType("nvarchar(250)");
+
+                            b1.Property<DateTime>("JwtTokenExpireDate")
+                                .HasColumnType("datetime2");
+
+                            b1.Property<DateTime>("RefreshTokenExpireDate")
+                                .HasColumnType("datetime2");
+
+                            b1.Property<long>("UserID")
+                                .HasColumnType("bigint");
+
+                            b1.HasKey("Id");
+
+                            b1.HasIndex("UserID");
+
+                            b1.ToTable("Tokens", "User");
+
+                            b1.WithOwner()
+                                .HasForeignKey("UserID");
+                        });
+
                     b.OwnsMany("Shop.Domain.UserAgg.UserAddress", "Addresses", b1 =>
                         {
                             b1.Property<long>("UserId")
@@ -831,6 +876,8 @@ namespace Shop.Infrastructure.Migrations
                     b.Navigation("Addresses");
 
                     b.Navigation("Roles");
+
+                    b.Navigation("Tokens");
 
                     b.Navigation("Wallets");
                 });

@@ -13,5 +13,11 @@ namespace Shop.Infrastructure.Persistent.EF.SiteEntities
         public SliderRepository(ShopContext context) : base(context)
         {
         }
+
+        public void Delete(Slider slider)
+        {
+            Context.Sliders.Remove(slider);
+            
+        }
     }
 }
