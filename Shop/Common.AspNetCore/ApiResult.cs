@@ -14,11 +14,11 @@
     }
     public class MetaData
     {
-        public string Messeage { get; set; }
-        public ApiSatusCode ApiSatusCode { get; set; }
+        public string Message { get; set; }
+        public AppStatusCode AppStatusCode { get; set; }
     }
 
-    public enum ApiSatusCode
+    public enum AppStatusCode
     {
         Success = 1,
         NotFound = 2,

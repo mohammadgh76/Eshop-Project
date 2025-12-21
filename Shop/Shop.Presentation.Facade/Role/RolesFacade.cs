@@ -1,6 +1,7 @@
 ﻿using Common.Application;
 using MediatR;
 using Shop.Application.Role.Create;
+using Shop.Application.Role.Delete;
 using Shop.Application.Role.Edit;
 using Shop.Query.Role.DTOs;
 using Shop.Query.Role.GetById;
@@ -42,6 +43,11 @@ namespace Shop.Presentation.Facade.Role
         {
             return mediator.Send(new GetListOfRoles());
 
+        }
+
+        public Task<OperationResult> RemoveRole(long Id)
+        {
+            return mediator.Send(new DeleteRoleCommand(Id));
         }
     }
 }

@@ -16,15 +16,15 @@ namespace Shop.Domain.ProductAgg
         }
         public ProductImages(long prpductId, string imagename, int sequence)
         {
-            NullOrEmptyDomainDataException.CheckString(imagename,nameof(imagename));
+            //NullOrEmptyDomainDataException.CheckString(imagename,nameof(imagename));
             PrpductId = prpductId;
             Imagename = imagename;
             Sequence = sequence;
         }
 
         public long PrpductId { get;internal set; }
-        public string Imagename { get; internal set; }
-        public int Sequence { get; internal set; }
+        public string Imagename { get; private set; }
+        public int Sequence { get; private set; }
 
     }
 }

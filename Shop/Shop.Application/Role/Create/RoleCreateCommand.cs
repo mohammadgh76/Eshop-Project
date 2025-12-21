@@ -17,6 +17,10 @@ namespace Shop.Application.Role.Create
             Permissions = permissions;
         }
 
+        public RoleCreateCommand()
+        {
+            
+        }
         public string Title { get; set; }
         public List<Permission> Permissions { get; set; }
     }

@@ -1,5 +1,6 @@
 ﻿using Common.Application;
 using Shop.Application.Role.Create;
+using Shop.Application.Role.Delete;
 using Shop.Application.Role.Edit;
 using Shop.Query.Role.DTOs;
 using System;
@@ -14,6 +15,7 @@ namespace Shop.Presentation.Facade.Role
     {
         Task<OperationResult> Create(RoleCreateCommand command);
         Task<OperationResult> Edit(RoleEditCommand command);
+        Task<OperationResult> RemoveRole(long Id);
 
         Task<RoleDTO> GetById(long id);
         Task<List<RoleDTO>> GetRoles();

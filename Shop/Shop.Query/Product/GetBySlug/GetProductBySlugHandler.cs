@@ -7,23 +7,23 @@ namespace Shop.Query.Product.GetBySlug
 {
     public class GetProductBySlugHandler : IBaseQueryHandler<GetProductBySlug, ProductDto>
     {
-        private readonly ShopContext shopContext;
+        private readonly ShopContext _shopContext;
 
         public GetProductBySlugHandler(ShopContext shopContext)
         {
-            this.shopContext = shopContext;
+            _shopContext = shopContext;
         }
 
         public async Task<ProductDto> Handle(GetProductBySlug request, CancellationToken cancellationToken)
         {
-            var product =await shopContext.Products.FirstOrDefaultAsync(a=> a.Slug == request.Slug);
+            var product =await _shopContext.Products.FirstOrDefaultAsync(a=> a.Slug == request.Slug);
             if (product == null)
             {
                 return null;
             }
 
             var model = product.Map();
-            model.SetCategoriesIDs(shopContext);
+            model.SetCategoriesIDs(_shopContext);
             
             return model;
         }

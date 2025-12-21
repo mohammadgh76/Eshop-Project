@@ -16,13 +16,23 @@ namespace Common.AspNetCore
     {
         protected ApiResult CommandResult(OperationResult result)
         {
+            //var res = new ApiResult();
+            //if (result.Status == OperationResultStatus.Success)
+            //{
+            //    res.IsSuccess = true;
+            //    res.MetaData.Message = result.Message;
+            //    res.MetaData.AppStatusCode = result.Status.MapStatusCode();
+            //}
+
+            //return res;
             return new ApiResult()
             {
+
                 IsSuccess = result.Status == OperationResultStatus.Success,
                 MetaData = new MetaData()
                 {
-                    Messeage = result.Message,
-                    ApiSatusCode = result.Status.MapStatusCode()
+                    Message = result.Message,
+                    AppStatusCode = result.Status.MapStatusCode()
                 }
             };
         }
@@ -48,8 +58,8 @@ namespace Common.AspNetCore
                 Data = (isSuccess) ? result.Data : default,
                 MetaData = new MetaData()
                 {
-                    Messeage = result.Message,
-                    ApiSatusCode = result.Status.MapStatusCode()
+                    Message = result.Message,
+                    AppStatusCode = result.Status.MapStatusCode()
                 }
             };
         }
@@ -63,8 +73,8 @@ namespace Common.AspNetCore
                 Data = result,
                 MetaData = new MetaData()
                 {
-                    Messeage = "عملیات با موفقیت انجام شد",
-                    ApiSatusCode = ApiSatusCode.Success
+                    Message = "عملیات با موفقیت انجام شد",
+                    AppStatusCode = AppStatusCode.Success
                 }
             };
         }
@@ -72,20 +82,20 @@ namespace Common.AspNetCore
 
     public static class EnumHelper
     {
-        public static ApiSatusCode MapStatusCode(this OperationResultStatus result)
+        public static AppStatusCode MapStatusCode(this OperationResultStatus result)
         {
             switch (result)
             {
                 case OperationResultStatus.Success:
-                    return ApiSatusCode.Success;
+                    return AppStatusCode.Success;
 
                 case OperationResultStatus.NotFound:
-                    return ApiSatusCode.NotFound;
+                    return AppStatusCode.NotFound;
 
                 case OperationResultStatus.Error:
-                    return ApiSatusCode.LogicErrore;
+                    return AppStatusCode.LogicErrore;
             }
-            return ApiSatusCode.LogicErrore;
+            return AppStatusCode.LogicErrore;
         }
     }
 }

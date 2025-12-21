@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Common.Query
 {
-    public interface IBaseQuery<TResponse> : IRequest<TResponse> where TResponse : class
+    public interface IBaseQuery<TResponse> : IRequest<TResponse> where TResponse : class?
     {
     }
 }

@@ -19,9 +19,9 @@ namespace Shop.Application.Seller.Services
 
         public bool CheckSellerInfoIsDuplicated(Domain.SellerAgg.Seller seller)
         {
-            var duplicatedSeller = sellerRepo.Exists(s=> s.NationalCode == seller.NationalCode || s.UserId == seller.UserId);
+            var duplicatedSeller = sellerRepo.Exists(s => s.NationalCode == seller.NationalCode || s.UserId == seller.UserId);
 
-            return !duplicatedSeller;
+            return duplicatedSeller;
         }
 
         public bool CheckSellerNationalCodeIsDuplicated(string nationalCode)

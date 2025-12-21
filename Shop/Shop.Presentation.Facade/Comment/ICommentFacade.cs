@@ -17,6 +17,7 @@ namespace Shop.Presentation.Facade.Comment
         Task<OperationResult> Edit(EditCommentCommand command);
         Task<OperationResult> Create(CreatCommentCommand command);
 
+        Task<OperationResult> DeleteComment(long commentId);
         Task<CommentDTO> GetById(long id);
         Task<CommentFilterResult> GetByFilter(CommentFilterParam param);
 

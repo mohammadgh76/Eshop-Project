@@ -69,7 +69,8 @@ namespace Shop.Domain.ProductAgg
 
         public void AddImages(ProductImages image)
         {
-           Images.Add(image);
+            image.PrpductId = Id;
+            Images.Add(image);
         }
 
         public string RemoveImages(long imageId)
@@ -102,10 +103,10 @@ namespace Shop.Domain.ProductAgg
             ImageName = imageName;
         }
 
-        public void SetSpecification(List<ProductSpecification> productSpecifications)
+        public void SetSpecification(List<ProductSpecification> specifications)
         {
-            productSpecifications.ForEach(p => p.ProductId = Id);
-            Specifications = productSpecifications;
+            specifications.ForEach(s => s.ProductId = Id);
+            Specifications = specifications;
         }
 
         public void Guard(string title,string slug,

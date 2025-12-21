@@ -18,7 +18,7 @@ namespace Shop.Query.Order.GetById
             OrderId = orderId;
         }
 
-        public  long OrderId { get; set; }
+        public long OrderId { get; set; }
     }
 
     public class GetOrderByIdQueryHandler : IBaseQueryHandler<GetOrderByIdQuery, OrderDTO>

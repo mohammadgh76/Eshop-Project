@@ -14,7 +14,7 @@ namespace Shop.Application.Comment.Create
 
         public async Task<OperationResult> Handle(CreatCommentCommand request, CancellationToken cancellationToken)
         {
-            var commnet = new Domain.CommentAgg.Comment(request.UserId,request.ProductId,request.text);
+            var commnet = new Domain.CommentAgg.Comment(request.UserId, request.ProductId, request.text);
             await commentRepository.Add(commnet);
             await commentRepository.Save();
             return OperationResult.Success();

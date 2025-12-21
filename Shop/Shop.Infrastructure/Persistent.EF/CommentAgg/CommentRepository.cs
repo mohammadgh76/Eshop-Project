@@ -13,5 +13,10 @@ namespace Shop.Infrastructure.Persistent.EF.CommentAgg
         public CommentRepository(ShopContext context) : base(context)
         {
         }
+
+        public async Task DeleteComment(Comment comment)
+        {
+            Context.Comments.Remove(comment);
+        }
     }
 }

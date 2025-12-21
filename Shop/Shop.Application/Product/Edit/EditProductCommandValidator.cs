@@ -10,7 +10,7 @@ namespace Shop.Application.Product.Edit
             RuleFor(r => r.Title).NotNull().NotEmpty();
             RuleFor(r => r.Description).NotNull().NotEmpty();
             RuleFor(r => r.Slug).NotNull().NotEmpty();
-            RuleFor(r => r.ImageFile).NotEmpty().JustImageFile();
+            RuleFor(r => r.ImageFile).NotEmpty().WithMessage("Image Name Can not be null").JustImageFile();
         }
     }
 }

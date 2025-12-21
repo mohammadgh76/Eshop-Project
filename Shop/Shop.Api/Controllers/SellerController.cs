@@ -1,4 +1,5 @@
 ﻿using Common.AspNetCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Seller.AddInventory;
@@ -10,7 +11,8 @@ using Shop.Query.Seller.DTOs;
 
 namespace Shop.Api.Controllers
 {
-    [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
+    //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Panel_Admin)]
+    //[Authorize]
     public class SellerController : ApiController
     {
         private readonly ISellerFacade sellerFacade;
@@ -22,6 +24,7 @@ namespace Shop.Api.Controllers
         [HttpPost("CreateSeller")]
         public async Task<ApiResult> CreateSeller(CreateSellerCommand command)
         {
+            command.UserId = User.GetUserId();
             var res = await sellerFacade.Create(command);
             return CommandResult(res);
         }
@@ -54,10 +57,49 @@ namespace Shop.Api.Controllers
             return QueryResult(res);
         }
 
+        [HttpGet("current")]
+        public async Task<ApiResult<SellerDTO>> GetCurrent()
+        {
+            var res = await sellerFacade.GetSellerByUserId(User.GetUserId());
+            return QueryResult(res);
+        }
+
+        [HttpGet("GetInventoryById{id}")]
+        public async Task<ApiResult<InventoryDTO>> GetInventoryById(long id)
+        {
+            var res = await sellerFacade.GetInventoryById(id);
+            return QueryResult(res);
+        }
+
         [HttpGet("GetSellerByFilter")]
-        public async Task<ApiResult<SellerFilterResult>> GetSellerByFilter(SellerFilterParams @params)
+        public async Task<ApiResult<SellerFilterResult>> GetSellerByFilter([FromQuery] SellerFilterParams @params)
         {
             var res = await sellerFacade.GetSellerByFilter(@params);
+            return QueryResult(res);
+        }
+
+        [HttpGet("GetInventories")]
+        public async Task<ApiResult<List<InventoryDTO>>> GetInventories()
+        {
+            var user = User.GetUserId();
+            var userSeller = await  sellerFacade.GetSellerByUserId(user);
+            if (userSeller == null)
+            {
+                var result = new ApiResult<List<InventoryDTO>>()
+                {
+                     Data = new List<InventoryDTO>(),
+                      IsSuccess = false,
+                       MetaData = new MetaData()
+                       {
+                           AppStatusCode = AppStatusCode.ServerError,
+                            Message = "User have not any Seller"
+                       }
+                };
+
+                return result;
+            }
+            //var seller = await sellerFacade.GetSellerDTO(userSeller.Id);
+            var res = await sellerFacade.GetInventories(userSeller.Id);
             return QueryResult(res);
         }
     }

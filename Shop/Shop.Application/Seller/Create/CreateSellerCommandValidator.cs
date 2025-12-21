@@ -16,8 +16,9 @@ namespace Shop.Application.Seller.Create
             RuleFor(role => role.NationalCode)
                 .NotEmpty()
                 .NotNull()
-                .WithMessage(ValidationMessages.required("کد ملی"))
-                .ValidatNationalCode();
+                .MaximumLength(10).MinimumLength(10)
+                .WithMessage(ValidationMessages.required("کد ملی"));
+                //.ValidatNationalCode();
         }
     }
 }

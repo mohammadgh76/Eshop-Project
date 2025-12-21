@@ -25,7 +25,7 @@ namespace Shop.Presentation.Facade.Category
             this.mediator = mediator;
         }
 
-        public Task<OperationResult> AddChild(AddChildCategoryCommand command)
+        public Task<OperationResult<long>> AddChild(AddChildCategoryCommand command)
         {
             return mediator.Send(command);
         }
@@ -56,9 +56,9 @@ namespace Shop.Presentation.Facade.Category
             return mediator.Send(new GetCategotyByParentId(ParentId));
         }
 
-        public Task<OperationResult> Remove(RemoveCategoryCommand command)
+        public Task<OperationResult> Remove(long Id)
         {
-            return mediator.Send(command);
+            return mediator.Send(new RemoveCategoryCommand(Id));
         }
     }
 

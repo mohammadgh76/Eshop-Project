@@ -51,21 +51,21 @@ namespace Shop.Query.Order
             };
         }
 
-        public static async Task<List<OrderItemDTO?>> MapOrderItemDTO(this OrderDTO orderDTO, DapperContext dapperContext)
+        public static async Task<List<OrderItemDTO>> MapOrderItemDTO(this OrderDTO orderDTO, DapperContext dapperContext)
         {
             var model = new List<OrderItemDTO>();
             using var Connection = dapperContext.CreateConnetction();
 
-            var sql = @$"SELECT o.Id, s.ShopName ,o.OrderId,o.InventoryId,o.Count,o.price,
+            var sql = @$"SELECT o.Id, s.ShopName ,o.OrderId, o.InventoryId, o.Count, o.Price,
                           p.Title as ProductTitle , p.Slug as ProductSlug ,
                           p.ImageName as ProductImageName
                     FROM {dapperContext.orderItems} o
                     Inner Join {dapperContext.Inventories} i on o.InventoryId = i.Id
                     Inner Join {dapperContext.products} p on i.ProductId = p.Id
                     Inner Join {dapperContext.sellers} s on i.SellerId=s.Id
-                    where o.OrderId=@orderId";
+                    Where o.OrderId=@orderId";
 
-            var result = await Connection.QueryAsync<OrderItemDTO>(sql, new {OrderId = orderDTO.Id});
+            var result = await Connection.QueryAsync<OrderItemDTO>(sql, new { orderId = orderDTO.Id});
             return result.ToList();
         }
 

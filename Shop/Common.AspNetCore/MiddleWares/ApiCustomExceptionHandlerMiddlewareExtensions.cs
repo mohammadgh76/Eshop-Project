@@ -41,7 +41,7 @@ namespace Common.AspNetCore.MiddleWares
         {
             string message = null;
             HttpStatusCode httpStatusCode = HttpStatusCode.InternalServerError;
-            ApiSatusCode apiStatusCode = ApiSatusCode.ServerError;
+            AppStatusCode apiStatusCode = AppStatusCode.ServerError;
 
 
             try
@@ -51,7 +51,7 @@ namespace Common.AspNetCore.MiddleWares
             catch (InvalidDomainDataException exception)
             {
                 _logger.LogError(exception, exception.Message);
-                apiStatusCode = ApiSatusCode.LogicErrore;
+                apiStatusCode = AppStatusCode.LogicErrore;
                 SetErrorMessage(exception);
                 await WriteToResponseAsync();
             }
@@ -99,8 +99,8 @@ namespace Common.AspNetCore.MiddleWares
                     IsSuccess = false,
                     MetaData = new()
                     {
-                        ApiSatusCode = apiStatusCode,
-                        Messeage = message
+                        AppStatusCode = apiStatusCode,
+                        Message = message
                     }
                 };
                 var json = JsonConvert.SerializeObject(result);

@@ -9,5 +9,6 @@ namespace Shop.Domain.CommentAgg.CommentRepo
 {
     public interface ICommentRepository : IBaseRepository<Comment>
     {
+        Task DeleteComment(Comment comment);    
     }
 }

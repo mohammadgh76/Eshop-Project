@@ -9,5 +9,6 @@ namespace Shop.Domain.RoleAgg.IRoleRepo
 {
     public interface IRoleRepo: IBaseRepository<Role>
     {
+        Task DeleteRole(Role role); 
     }
 }

@@ -8,13 +8,9 @@ using System.Threading.Tasks;
 
 namespace Shop.Query.Product.GetBySlug
 {
-    public class GetProductBySlug : IBaseQuery<ProductDto>
-    {
-        public string Slug { get; set; }
+    public record GetProductBySlug(string Slug) : IBaseQuery<ProductDto>
+    { 
 
-        public GetProductBySlug(string slug)
-        {
-            Slug = slug;
-        }
     }
+    
 }

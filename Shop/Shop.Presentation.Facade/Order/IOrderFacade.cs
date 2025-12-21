@@ -24,6 +24,8 @@ namespace Shop.Presentation.Facade.Order
 
         Task<OrderDTO> GetById(long id);
         Task<OrderFilterResult> GetByFilter(OrderFilterParams @params);
+        Task<OrderDTO> GetCurrentUserOrderById(long UserId);
+
 
     }
 }

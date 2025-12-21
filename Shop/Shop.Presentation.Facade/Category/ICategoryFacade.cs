@@ -15,10 +15,10 @@ namespace Shop.Presentation.Facade.Category
 {
     public interface ICategoryFacade
     {
-        Task<OperationResult> AddChild(AddChildCategoryCommand command);
+        Task<OperationResult<long>> AddChild(AddChildCategoryCommand command);
         Task<OperationResult> Edit(EditCategoryCommand command);
         Task<OperationResult<long>> Create(CreateCategoryCommand command);
-        Task<OperationResult> Remove(RemoveCategoryCommand command);
+        Task<OperationResult> Remove(long CategoryId);
         Task<CetegoryDTO> GetById(long id);
         Task<List<SubCetegoryDTO>> GetByParentId(long ParentId);
         Task<List<CetegoryDTO>> GetList();

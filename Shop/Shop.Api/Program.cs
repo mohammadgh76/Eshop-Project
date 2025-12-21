@@ -28,8 +28,8 @@ builder.Services.AddControllers()
                 IsSuccess = false,
                 MetaData = new()
                 {
-                    ApiSatusCode = ApiSatusCode.BadRequest,
-                    Messeage = ModelStateUtil.GetModelStateErrors(context.ModelState)
+                    AppStatusCode = AppStatusCode.BadRequest,
+                    Message = ModelStateUtil.GetModelStateErrors(context.ModelState)
                 }
             };
             return new BadRequestObjectResult(result);

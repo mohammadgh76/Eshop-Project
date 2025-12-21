@@ -26,7 +26,11 @@ namespace Shop.Presentation.Facade.Product
 
         Task<ProductDto> GetById(long id);
         Task<ProductFilterResult> GetByFilter(ProductDataParams @params);
+        Task<ProductShopResult> GetByFilterForShop(ProductShopDataParams @params);
+
         Task<ProductDto> GetBySlug(string Slug);
+        Task<SingleProductDto> GetBySlugForSinglePage(string Slug);
+
 
     }
 }

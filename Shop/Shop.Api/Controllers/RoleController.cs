@@ -9,7 +9,7 @@ using Shop.Query.Role.DTOs;
 namespace Shop.Api.Controllers
 {
 
-    [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
+    //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Panel_Admin)]
     public class RoleController : ApiController
     {
         private readonly IRoleFacade roleFacade;
@@ -45,6 +45,13 @@ namespace Shop.Api.Controllers
         {
             var res = await roleFacade.GetRoles();
             return QueryResult(res);
+        }
+
+        [HttpDelete("DeleteRole{Id}")]
+        public async Task<ApiResult> DeleteRole(long Id)
+        {
+            var res = await roleFacade.RemoveRole(Id);
+            return CommandResult(res);
         }
     }
 }

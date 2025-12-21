@@ -2,6 +2,7 @@
 using MediatR;
 using Shop.Application.Comment.ChangStatus;
 using Shop.Application.Comment.Create;
+using Shop.Application.Comment.Delete;
 using Shop.Application.Comment.Edit;
 using Shop.Query.Comment.DTOs;
 using Shop.Query.Comment.GetByFilter;
@@ -32,6 +33,11 @@ namespace Shop.Presentation.Facade.Comment
         public Task<OperationResult> Create(CreatCommentCommand command)
         {
             return mediatR.Send(command);
+        }
+
+        public Task<OperationResult> DeleteComment(long commentId)
+        {
+            return mediatR.Send(new DeleteCommentCommand(commentId));
         }
 
         public Task<OperationResult> Edit(EditCommentCommand command)

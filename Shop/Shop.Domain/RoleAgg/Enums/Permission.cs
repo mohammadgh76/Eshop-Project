@@ -2,9 +2,9 @@
 {
     public enum Permission
     {
-        PanelAdmin,
-        EditProfile,
-        ChangePassword,
+        Panel_Admin,
+        Edit_Profile,
+        Change_Password,
         Comment_Managment_User,
         Comment_Managment_Admin,
         User_Order_Managment,
