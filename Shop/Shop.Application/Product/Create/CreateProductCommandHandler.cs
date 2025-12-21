@@ -9,33 +9,34 @@ namespace Shop.Application.Product.Create
 {
     public class CreateProductCommandHandler : IBaseCommandHandler<CreateProductCommand>
     {
-        private readonly IProductRepo productRepo;
-        private readonly IProductDomainService _productDomainService;
-        private readonly ILocalFileService localFileService;
-        public CreateProductCommandHandler(IProductRepo productRepo, IProductDomainService productDomainService,
-            ILocalFileService localFileService)
+        private readonly IProductDomainService _domainService;
+        private readonly IProductRepo _repository;
+        private readonly ILocalFileService _fileService;
+
+        public CreateProductCommandHandler(IProductDomainService domainService, IProductRepo repository, ILocalFileService fileService)
         {
-            this.productRepo = productRepo;
-            _productDomainService = productDomainService;
-            this.localFileService = localFileService;
+            _domainService = domainService;
+            _repository = repository;
+            _fileService = fileService;
         }
 
         public async Task<OperationResult> Handle(CreateProductCommand request, CancellationToken cancellationToken)
         {
-            var imagename =await localFileService.SaveFileAndGenerateName(request.ImageFile, Directories.ProductImagesLocalAddress);
-            var newproduct = new Domain.ProductAgg.Product(request.Title, imagename,
-                request.Description,request.CategoryId, request.SubCategoryId, 
-                request.SubSubCategoryId, request.Slug, request.SeoData, _productDomainService);
+            var imageName = await _fileService.SaveFileAndGenerateName(request.ImageFile, Directories.ProductImagesLocalAddress);
+            var product = new Shop.Domain.ProductAgg.Product(request.Title, imageName, request.Description, request.CategoryId,
+                request.SubCategoryId, request.SecondarySubCategoryId, request.Slug,
+                request.SeoData, _domainService);
 
-            await productRepo.Add(newproduct);
-            var ProductSpec = new List<ProductSpecification>();
+            _repository.Add(product);
+
+            var specifications = new List<ProductSpecification>();
             request.Specifications.ToList().ForEach(specification =>
             {
-                ProductSpec.Add(new ProductSpecification(specification.Key, specification.Value));
+                specifications.Add(new ProductSpecification(specification.Key, specification.Value));
             });
 
-            newproduct.SetSpecification(ProductSpec);
-            await productRepo.Save();
+            product.SetSpecification(specifications);
+            await _repository.Save();
             return OperationResult.Success();
         }
     }

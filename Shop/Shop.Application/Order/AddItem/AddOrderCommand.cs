@@ -9,12 +9,16 @@ namespace Shop.Application.Order.AddItem
 {
     public class AddOrderCommand : IBaseCommand
     {
+        public AddOrderCommand(long inventoryId, int count, long userId)
+        {
+            InventoryId = inventoryId;
+            Count = count;
+            UserId = userId;
+        }
+
         public long InventoryId { get; set; }
         public int Count { get; set; }
-       // public decimal Price { get; set; }
-       // public long ProductId { get; set; }
         public long UserId { get; set; }
-
 
     }
 }

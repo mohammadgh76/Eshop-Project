@@ -4,7 +4,7 @@ using Shop.Domain.CategoryAgg.CategoryRepo;
 
 namespace Shop.Application.Category.AddChild
 {
-    public class AddChildCategoryCommandHandler : IBaseCommandHandler<AddChildCategoryCommand>
+    public class AddChildCategoryCommandHandler : IBaseCommandHandler<AddChildCategoryCommand, long>
     {
         private readonly ICategoryRepository categoryRepository;
         private readonly ICategoryDomainServices categoryDomainServices;
@@ -15,17 +15,17 @@ namespace Shop.Application.Category.AddChild
             this.categoryDomainServices = categoryDomainServices;
         }
 
-        public async Task<OperationResult> Handle(AddChildCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<OperationResult<long>> Handle(AddChildCategoryCommand request, CancellationToken cancellationToken)
         {
-            var category = await categoryRepository.GetTracking(request.PrentId);
+            var category = await categoryRepository.GetTracking(request.ParentId);
             if (category == null)
             {
-                return OperationResult.NotFound();
+                return OperationResult<long>.NotFound();
             }
 
             category.AddChild(request.title, request.slug, request.SeoData, categoryDomainServices);
             await categoryRepository.Save();
-            return OperationResult.Success();
+            return OperationResult<long>.Success(category.Id);
         }
     }
 }

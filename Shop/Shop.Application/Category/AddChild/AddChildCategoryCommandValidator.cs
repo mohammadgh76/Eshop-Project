@@ -23,7 +23,7 @@ namespace Shop.Application.Category.AddChild
             .NotNull()
             .WithMessage(ValidationMessages.required("اسلاگ"));
 
-            RuleFor(r => r.PrentId)
+            RuleFor(r => r.ParentId)
             .NotEmpty()
             .NotNull();
         }

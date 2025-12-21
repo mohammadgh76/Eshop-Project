@@ -8,6 +8,7 @@ using Shop.Application.Order.IncreaseOrderItemCounts;
 using Shop.Query.Order.DTOs;
 using Shop.Query.Order.GetByFilter;
 using Shop.Query.Order.GetById;
+using Shop.Query.Order.GetOrderByUserId;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,6 +58,11 @@ namespace Shop.Presentation.Facade.Order
         {
             return mediator.Send(new GetOrderByIdQuery(id));
             
+        }
+
+        public Task<OrderDTO> GetCurrentUserOrderById(long UserId)
+        {
+            return mediator.Send(new GetOrderByUserIdQuery(UserId));
         }
 
         public Task<OperationResult> IncreaseOrderItemCount(IncreaseOrderItemCountCommand command)

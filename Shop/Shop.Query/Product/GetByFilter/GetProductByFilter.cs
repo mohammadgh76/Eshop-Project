@@ -13,8 +13,13 @@ namespace Shop.Query.Product.GetByFilter
 {
     public class GetProductByFilter : QueryFilter<ProductFilterResult, ProductDataParams>
     {
-        public GetProductByFilter(ProductDataParams Filterparam) : base(Filterparam)
+        //public GetProductByFilter(ProductDataParams Filterparam) : base(Filterparam)
+        //{
+        //}
+
+        public GetProductByFilter(ProductDataParams dataParams) : base(dataParams)
         {
+            
         }
     }
 
@@ -30,14 +35,14 @@ namespace Shop.Query.Product.GetByFilter
         public async Task<ProductFilterResult> Handle(GetProductByFilter request, CancellationToken cancellationToken)
         {
             var @params = request.Filterparam;
-            var res = shopContext.Products.OrderByDescending(a=> a.Id).AsQueryable();
+            var res = shopContext.Products.OrderByDescending(a => a.Id).AsQueryable();
 
-            if (string.IsNullOrWhiteSpace(@params.Slug))
+            if (!string.IsNullOrWhiteSpace(@params.Slug))
             {
                 res.Where(a=> a.Slug == @params.Slug);
             }
 
-            if (!string.IsNullOrWhiteSpace(@params.Title))
+            if (string.IsNullOrWhiteSpace(@params.Title) == false)
                 res = res.Where(r => r.Title.Contains(@params.Title));
 
             if (@params.Id != null)

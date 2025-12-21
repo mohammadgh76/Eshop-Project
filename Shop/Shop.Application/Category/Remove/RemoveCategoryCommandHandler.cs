@@ -14,7 +14,7 @@ namespace Shop.Application.Category.Remove
 
         public async Task<OperationResult> Handle(RemoveCategoryCommand request, CancellationToken cancellationToken)
         {
-            var res =await categoryRepository.Remove(request.CategoryId);
+            var res =await categoryRepository.Remove(request.Id);
             if (res == false)
             {
                 return OperationResult.Error("این دسته بندی را نمیتوان حذف کرد");

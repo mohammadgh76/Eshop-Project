@@ -11,10 +11,10 @@ namespace Common.Query.Filters
         where TPararm : BaseFilterParam
         where TResponse : BaseFilter
     {
-        public TPararm Filterparam;
-        public QueryFilter(TPararm Filterparam)
+        public TPararm Filterparam{ get; set; }
+        public QueryFilter(TPararm filterParam)
         {
-            Filterparam = Filterparam;
+            Filterparam = filterParam;
         }
 
     }

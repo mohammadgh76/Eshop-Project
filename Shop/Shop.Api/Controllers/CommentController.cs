@@ -26,7 +26,7 @@ namespace Shop.Api.Controllers
             return QueryResult(res);
         }
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]
 
         [HttpPost("CreateComment")]
         public async Task<ApiResult> CreateComment(CreatCommentCommand command)
@@ -35,7 +35,7 @@ namespace Shop.Api.Controllers
             return CommandResult(res);
         }
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]
 
         [HttpPut("EditCommentCommand")]
         public async Task<ApiResult> EditComment(EditCommentCommand command)
@@ -44,7 +44,7 @@ namespace Shop.Api.Controllers
             return CommandResult(res);
         }
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_Admin)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_Admin)]
 
         [HttpPut("ChangeStatus")]
         public async Task<ApiResult> ChangeStatus(ChangStatusCommentCommand command)
@@ -61,16 +61,23 @@ namespace Shop.Api.Controllers
         }
 
         [HttpGet("productComments")]
-        public async Task<ApiResult<CommentFilterResult>> GetProductComments(int pageId = 1, int take = 10, int productId = 0)
+        public async Task<ApiResult<CommentFilterResult>> GetProductComments(long productId , int pageId = 1, int take = 10)
         {
             var result = await commentFacade.GetByFilter(new CommentFilterParam()
             {
+                UserId= User.GetUserId(),
                 ProductId = productId,
                 PageId = pageId,
                 Take = take,
                 CommentStaus = CommentStaus.Accepted
             });
             return QueryResult(result);
+        }
+        [HttpDelete("DeleteComment{commentId}")]
+        public async Task<ApiResult> DeleteComment(long commentId)
+        {
+            var res = await commentFacade.DeleteComment(commentId);
+            return CommandResult(res);
         }
     }
 }

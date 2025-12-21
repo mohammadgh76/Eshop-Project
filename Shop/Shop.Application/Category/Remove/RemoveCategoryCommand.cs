@@ -7,13 +7,8 @@ using System.Threading.Tasks;
 
 namespace Shop.Application.Category.Remove
 {
-    public class RemoveCategoryCommand : IBaseCommand
+    public record RemoveCategoryCommand(long Id) : IBaseCommand
     {
-        public long CategoryId { get; set; }
-
-        public RemoveCategoryCommand(long categoryId)
-        {
-            CategoryId = categoryId;
-        }
+        //public long Id { get; set; }
     }
 }

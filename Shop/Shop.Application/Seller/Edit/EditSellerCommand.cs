@@ -10,13 +10,6 @@ namespace Shop.Application.Seller.Edit
 {
     public class EditSellerCommand : IBaseCommand
     {
-        public EditSellerCommand(long id, string shopName, string nationalCode, SellerStatus sellerStatus)
-        {
-            Id = id;
-            ShopName = shopName;
-            NationalCode = nationalCode;
-            this.sellerStatus = sellerStatus;
-        }
 
         public long Id { get; private set; }
         public string ShopName { get; private set; }

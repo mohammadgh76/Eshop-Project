@@ -9,5 +9,5 @@ using System.Threading.Tasks;
 
 namespace Shop.Application.Category.AddChild
 {
-    public record AddChildCategoryCommand(long PrentId, string title, string slug, SeoData SeoData) : IBaseCommand;
+    public record AddChildCategoryCommand(long ParentId, string title, string slug, SeoData SeoData) : IBaseCommand<long>;
 }

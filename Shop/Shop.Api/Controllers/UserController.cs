@@ -52,6 +52,8 @@ namespace Shop.Api.Controllers
             return CommandResult(res);
         }
 
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Change_Password)]
+
         [HttpPut("changepassword")]
         public async Task<ApiResult> ChangePassword(ChangePasswordViewModel command)
         {

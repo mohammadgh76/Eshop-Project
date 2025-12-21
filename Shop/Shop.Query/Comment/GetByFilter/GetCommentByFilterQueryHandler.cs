@@ -22,7 +22,7 @@ namespace Shop.Query.Comment.GetByFilter
         {
 
             var @params = request.Filterparam;
-            var result = shopContext.Comments.OrderBy(a => a.CreationDate).AsQueryable();
+            var result = shopContext.Comments.OrderBy(a=> a.CreationDate).AsQueryable();
   
             if (@params.CommentStaus != null)
             {
@@ -34,18 +34,23 @@ namespace Shop.Query.Comment.GetByFilter
                 result = result.Where(a => a.UserId == @params.UserId);
             }
 
-            if (@params.StartDate.Date != null)
-            {
-                result = result.Where(a => a.CreationDate.Date >= @params.StartDate.Date);
-            }
+            //if (@params.StartDate.Date != null)
+            //{
+            //    result = result.Where(a => a.CreationDate.Date <= @params.StartDate.Date);
+            //}
 
-            if (@params.EndDate.Date != null)
-            {
-                result = result.Where(a => a.CreationDate.Date <= @params.EndDate.Date);
-            }
+            //if (@params.EndDate.Date != null)
+            //{
+            //    result = result.Where(a => a.CreationDate.Date >= @params.EndDate.Date);
+            //}
 
             if (@params.ProductId != null)
-                result = result.Where(r => r.UserId == @params.ProductId);
+            {
+                //long productIdAsLong = (long)@params.ProductId;
+                result = result.Where(r => r.ProductId == @params.ProductId);
+            }
+
+
 
 
             var skip = (@params.PageId -1) * @params.Take;

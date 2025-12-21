@@ -3,6 +3,7 @@ using Common.AspNetCore;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Shop.Api.ViewModel;
 using Shop.Application.Category.AddChild;
 using Shop.Application.Category.Create;
 using Shop.Application.Category.Edit;
@@ -20,7 +21,7 @@ using System.Net;
 
 namespace Shop.Api.Controllers
 {
-    [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.PanelAdmin)]
+    //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Panel_Admin)]
     public class OrderController : ApiController
     {
         private readonly IOrderFacade orderFacade;
@@ -38,9 +39,17 @@ namespace Shop.Api.Controllers
         //}
         [HttpGet("{id}")]
 
-        public async Task<ApiResult<OrderDTO>> GetCategoryById(long id)
+        public async Task<ApiResult<OrderDTO>> GetOrderById(long id)
         {
             var res = await orderFacade.GetById(id);
+            return QueryResult(res);
+        }
+
+        [HttpGet("GetCurrentOrder")]
+
+        public async Task<ApiResult<OrderDTO>> GetCurrentOrder()
+        {
+            var res = await orderFacade.GetCurrentUserOrderById(User.GetUserId());
             return QueryResult(res);
         }
 
@@ -51,15 +60,18 @@ namespace Shop.Api.Controllers
             var res = await orderFacade.GetByFilter(@params);
             return QueryResult(res);
         }
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
         [HttpPost("AddItem")]
-        public async Task<ApiResult> AddItem(AddOrderCommand command)
+        public async Task<ApiResult> AddItem([FromQuery] AddOrderCommandViewModel viewModel)
         {
+            var command = new AddOrderCommand(viewModel.InventoryId, viewModel.Count,
+               User.GetUserId());
+ 
             var result = await orderFacade.AddItem(command);
             return CommandResult(result);
         }
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
         [HttpPost("OrderCheckOut")]
         public async Task<ApiResult> OrderCheckOut(OrderCheckOutCommand command)
         {
@@ -67,7 +79,7 @@ namespace Shop.Api.Controllers
             return CommandResult(res);
         }
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
         [HttpPost("DecreaseOrderItemCount")]
         public async Task<ApiResult> DecreaseOrderItemCount(DecreaseOrderItemCountCommand command)
         {
@@ -76,7 +88,7 @@ namespace Shop.Api.Controllers
         }
 
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
         [HttpPost("IncreaseOrderItemCount")]
         public async Task<ApiResult> IncreaseOrderItemCount(IncreaseOrderItemCountCommand command)
         {
@@ -85,7 +97,7 @@ namespace Shop.Api.Controllers
         }
 
 
-        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
+        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
         [HttpDelete("RemoveOrderItem")]
         public async Task<ApiResult> RemoveItem(RemoveItemCommand command)
         {

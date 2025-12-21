@@ -30,6 +30,9 @@ namespace Shop.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<long?>("ParentId")
                         .HasColumnType("bigint");
 
@@ -57,6 +60,9 @@ namespace Shop.Infrastructure.Migrations
                         .HasColumnType("bigint");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("LastCommentUpdate")
                         .HasColumnType("datetime2");
@@ -88,6 +94,9 @@ namespace Shop.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime?>("LastUpdate")
                         .HasColumnType("datetime2");
 
@@ -112,6 +121,9 @@ namespace Shop.Infrastructure.Migrations
 
                     b.Property<long>("CategoryId")
                         .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -157,6 +169,9 @@ namespace Shop.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -174,6 +189,9 @@ namespace Shop.Infrastructure.Migrations
                         .HasColumnType("bigint");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("LastUpdate")
                         .HasColumnType("datetime2");
@@ -210,6 +228,9 @@ namespace Shop.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("ImageName")
                         .IsRequired()
                         .HasMaxLength(120)
@@ -235,6 +256,9 @@ namespace Shop.Infrastructure.Migrations
                         .HasColumnType("bigint");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ImageName")
                         .IsRequired()
@@ -267,6 +291,9 @@ namespace Shop.Infrastructure.Migrations
                     b.Property<string>("AvatarName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
@@ -325,16 +352,9 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("nvarchar(50)")
                                 .HasColumnName("Canonical");
 
-                            b1.Property<string>("IndexPage")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)")
+                            b1.Property<bool>("IndexPage")
+                                .HasColumnType("bit")
                                 .HasColumnName("IndexPage");
-
-                            b1.Property<string>("MetaData")
-                                .IsRequired()
-                                .HasMaxLength(50)
-                                .HasColumnType("nvarchar(50)")
-                                .HasColumnName("MetaData");
 
                             b1.Property<string>("MetaDescription")
                                 .IsRequired()
@@ -347,6 +367,12 @@ namespace Shop.Infrastructure.Migrations
                                 .HasMaxLength(50)
                                 .HasColumnType("nvarchar(50)")
                                 .HasColumnName("MetaKeyWords");
+
+                            b1.Property<string>("MetaTitle")
+                                .IsRequired()
+                                .HasMaxLength(50)
+                                .HasColumnType("nvarchar(50)")
+                                .HasColumnName("MetaData");
 
                             b1.Property<string>("Schema")
                                 .IsRequired()
@@ -377,6 +403,9 @@ namespace Shop.Infrastructure.Migrations
                                 .IsRequired()
                                 .HasMaxLength(50)
                                 .HasColumnType("nvarchar(50)");
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<string>("Family")
                                 .IsRequired()
@@ -441,6 +470,9 @@ namespace Shop.Infrastructure.Migrations
                                 .ValueGeneratedOnAdd()
                                 .HasColumnType("int")
                                 .HasDefaultValue(1);
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<long>("InventoryId")
                                 .HasColumnType("bigint");
@@ -526,16 +558,9 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("nvarchar(50)")
                                 .HasColumnName("Canonical");
 
-                            b1.Property<string>("IndexPage")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)")
+                            b1.Property<bool>("IndexPage")
+                                .HasColumnType("bit")
                                 .HasColumnName("IndexPage");
-
-                            b1.Property<string>("MetaData")
-                                .IsRequired()
-                                .HasMaxLength(50)
-                                .HasColumnType("nvarchar(50)")
-                                .HasColumnName("MetaData");
 
                             b1.Property<string>("MetaDescription")
                                 .IsRequired()
@@ -548,6 +573,12 @@ namespace Shop.Infrastructure.Migrations
                                 .HasMaxLength(50)
                                 .HasColumnType("nvarchar(50)")
                                 .HasColumnName("MetaKeyWords");
+
+                            b1.Property<string>("MetaTitle")
+                                .IsRequired()
+                                .HasMaxLength(50)
+                                .HasColumnType("nvarchar(50)")
+                                .HasColumnName("MetaData");
 
                             b1.Property<string>("Schema")
                                 .IsRequired()
@@ -573,6 +604,9 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("bigint");
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<string>("Imagename")
                                 .IsRequired()
@@ -605,6 +639,9 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("bigint");
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<string>("Key")
                                 .IsRequired()
@@ -645,6 +682,9 @@ namespace Shop.Infrastructure.Migrations
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
 
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
+
                             b1.Property<int>("PermissionRole")
                                 .HasColumnType("int");
 
@@ -673,6 +713,9 @@ namespace Shop.Infrastructure.Migrations
                                 .ValueGeneratedOnAdd()
                                 .HasColumnType("int")
                                 .HasDefaultValue(1);
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<int>("DiscountPercent")
                                 .ValueGeneratedOnAdd()
@@ -714,6 +757,9 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("bigint");
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<string>("Device")
                                 .IsRequired()
@@ -767,6 +813,9 @@ namespace Shop.Infrastructure.Migrations
                                 .IsRequired()
                                 .HasMaxLength(100)
                                 .HasColumnType("nvarchar(100)");
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<string>("Family")
                                 .IsRequired()
@@ -823,6 +872,9 @@ namespace Shop.Infrastructure.Migrations
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
 
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
+
                             b1.Property<long>("RoleId")
                                 .HasColumnType("bigint");
 
@@ -846,6 +898,9 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("bigint");
 
                             SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
+
+                            b1.Property<DateTime>("CreationDate")
+                                .HasColumnType("datetime2");
 
                             b1.Property<string>("Desciption")
                                 .HasMaxLength(500)

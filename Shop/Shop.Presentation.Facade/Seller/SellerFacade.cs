@@ -10,6 +10,7 @@ using Shop.Query.Seller.GetByFilter;
 using Shop.Query.Seller.GetById;
 using Shop.Query.Seller.GetSellerByUserId;
 using Shop.Query.Seller.Invantories.GetById;
+using Shop.Query.Seller.Invantories.GetByProductId;
 using Shop.Query.Seller.Invantories.GetLists;
 using System;
 using System.Collections.Generic;
@@ -58,6 +59,11 @@ namespace Shop.Presentation.Facade.Seller
         {
             return mediator.Send(new GetInventoryByIdQuery(inventoryId));
 
+        }
+
+        public Task<List<InventoryDTO>> GetInventoryByProductId(long productId)
+        {
+            return mediator.Send(new GetInventoryByProductIdQuery(productId));
         }
 
         public Task<SellerFilterResult> GetSellerByFilter(SellerFilterParams @params)

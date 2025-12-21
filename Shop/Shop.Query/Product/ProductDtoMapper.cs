@@ -23,7 +23,13 @@ namespace Shop.Query.Product
                 Title = product.Title,
                 Specifications = product.Specifications
                        .Select(s => new ProductDtoSpecification() { Key = s.Key, Value = s.Value }).ToList(),
-                Images = product.Images.Select(s => new ProductDtoImages() { Imagename = s.Imagename, Sequence = s.Sequence }).ToList(),
+                Images = product.Images.Select(s => new ProductDtoImages() 
+                { ImageName = s.Imagename, 
+                    Sequence = s.Sequence, 
+                    ProductId = product.Id,
+                    Id = s.Id,
+                    DateTime = s.CreationDate}
+                ).ToList(),
                 Category = new ProductCategoryDto { Id = product.CategoryId },
                 SubCategory = new ProductCategoryDto { Id = product.SubCategoryId },
                 SubSubCategory = new ProductCategoryDto { Id = product.SubSubCategoryId }

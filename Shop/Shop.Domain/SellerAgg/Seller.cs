@@ -29,7 +29,9 @@ namespace Shop.Domain.SellerAgg
             ShopName = shopName;
             NationalCode = nationalCode;
             Inventories = new List<SellerInventory>();
-            if (sellerDomainService.CheckSellerInfoIsDuplicated(this) is false)
+            if (sellerDomainService.CheckSellerInfoIsDuplicated(new Seller()
+            { UserId = userId, ShopName = shopName, NationalCode = nationalCode }))
+
             {
                 throw new InvalidDomainDataException("اطلاعات نامعتبر است");
             }
@@ -47,7 +49,7 @@ namespace Shop.Domain.SellerAgg
             Guard(shopName, nationalCode);
             if (nationalCode != NationalCode)
             {
-                if (sellerDomainService.CheckSellerNationalCodeIsDuplicated(nationalCode) is false)
+                if (sellerDomainService.CheckSellerNationalCodeIsDuplicated(nationalCode))
                 {
                     throw new InvalidDomainDataException("کد ملی تکراری است");
                 }
@@ -71,7 +73,6 @@ namespace Shop.Domain.SellerAgg
             if (currentInventory == null)
                 throw new NullOrEmptyDomainDataException("محصول یافت نشد");
 
-
             currentInventory.Edit(count, price, discount);
         }
 
@@ -88,8 +89,8 @@ namespace Shop.Domain.SellerAgg
         {
             NullOrEmptyDomainDataException.CheckString(shopName, nameof(shopName));
             NullOrEmptyDomainDataException.CheckString(nationalCode, nameof(nationalCode));
-            if (IranianNationalIdChecker.IsValid(nationalCode) == false)
-                throw new InvalidDomainDataException("کد ملی نامعتبر است");
+            //if (IranianNationalIdChecker.IsValid(nationalCode) == false)
+            //    throw new InvalidDomainDataException("کد ملی نامعتبر است");
         }
     }
 }

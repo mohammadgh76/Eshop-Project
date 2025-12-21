@@ -13,9 +13,9 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
         public OrderRepository(ShopContext context) : base(context)
         {
         }
-        public Task<Order> GetCurrentUserOrder(long id)
+        public async Task<Order> GetCurrentUserOrder(long id)
         {
-            throw new NotImplementedException();
+            return Context.Orders.FirstOrDefault(a => a.UserId == id);
         }
     }
 }

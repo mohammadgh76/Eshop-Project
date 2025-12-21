@@ -35,7 +35,7 @@ namespace Shop.Query.Seller.GetById
 
             if (seller is null)
             {
-                return null;
+                return new SellerDTO();
             }
 
             var model = new SellerDTO()

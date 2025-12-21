@@ -44,7 +44,7 @@ namespace Shop.Infrastructure.Persistent.EF.ProductAgg
                 .HasMaxLength(50)
                 .HasColumnName("MetaDescription");
 
-                option.Property(seoData => seoData.MetaData)
+                option.Property(seoData => seoData.MetaTitle)
                 .HasMaxLength(50)
                 .HasColumnName("MetaData");
 

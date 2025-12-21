@@ -15,7 +15,7 @@ using System.Net;
 namespace Shop.Api.Controllers
 {
 
-    [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Category_ManageMent)]
+    //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Category_ManageMent)]
     public class CategoryController : ApiController
     {
         private readonly ICategoryFacade categoryFacade;
@@ -26,14 +26,14 @@ namespace Shop.Api.Controllers
         }
 
         //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Category_ManageMent)]
-        [HttpGet]
-        public async Task<ApiResult<List<CetegoryDTO>>> Get()
+        [HttpGet("GetList")]
+        public async Task<ApiResult<List<CetegoryDTO>>> GetList()
         {
             var res = await categoryFacade.GetList();
             return QueryResult(res); 
         }
 
-        [HttpPost]
+        [HttpPost("CreateCategory")]
         public async Task<ApiResult<long>> CreateCategory(CreateCategoryCommand command)
         {
             var result = await categoryFacade.Create(command);
@@ -42,60 +42,41 @@ namespace Shop.Api.Controllers
         }
 
         [HttpPut("EditCategory")]
-        public async Task<IActionResult> Edit(EditCategoryCommand command)
+        public async Task<ApiResult> Edit(EditCategoryCommand command)
         {
-            var res = await categoryFacade.Edit(command);
-            if (res.Status == OperationResultStatus.Success)
-            {
-                return Ok();
-            }
-            return BadRequest(res.Message);
+            var result = await categoryFacade.Edit(command);
+            return CommandResult(result);
         }
 
         [HttpPut("AddChildToCategories")]
-        public async Task<IActionResult> AddChildToCategory(AddChildCategoryCommand command)
+        public async Task<ApiResult<long>> AddChildToCategory(AddChildCategoryCommand command)
         {
-            var res = await categoryFacade.AddChild(command);
-            if (res.Status == OperationResultStatus.Success)
-            {
-                return Ok();
-            }
-            return BadRequest(res.Message);
+            var result = await categoryFacade.AddChild(command);
+            var url = Url.Action("GetCategoryById", "Category", new { ParentId = result.Data }, Request.Scheme);
+            return CommandResult(result, url, HttpStatusCode.Created);
         }
 
-        [HttpDelete("DeleteCategory")]
-        public async Task<IActionResult> DeleteCategory(RemoveCategoryCommand command)
+        [HttpDelete("DeleteCategory{Id}")]
+        public async Task<ApiResult> DeleteCategory(long Id)
         {
-            var res = await categoryFacade.Remove(command);
-            if (res.Status == OperationResultStatus.Success)
-            {
-                return Ok();
-            }
-            return BadRequest(res.Message);
+            var res = await categoryFacade.Remove(Id);
+            return CommandResult(res);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("GetCategoryById{id}")]
 
-        public async Task<ActionResult<CetegoryDTO>> GetCategoryById(long id)
+        public async Task<ApiResult<CetegoryDTO>> GetCategoryById(long id)
         {
-            var res = await categoryFacade.GetById(id);
-            if (res == null)
-            {
-                return BadRequest();
-            }
-            return Ok(res);
+            var result = await categoryFacade.GetById(id);
+            return QueryResult(result);
         }
 
         [HttpGet("GetByParentId{id}")]
 
-        public async Task<ActionResult<SubCetegoryDTO>> GetCategoryByParentId(long id)
+        public async Task<ApiResult<List<SubCetegoryDTO>>> GetByParentId(long id)
         {
             var res = await categoryFacade.GetByParentId(id);
-            if (res == null)
-            {
-                return BadRequest();
-            }
-            return Ok(res);
+            return QueryResult(res);
         }
     }
 }

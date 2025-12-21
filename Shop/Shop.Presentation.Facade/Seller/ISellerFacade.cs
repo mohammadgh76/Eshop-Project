@@ -25,6 +25,8 @@ namespace Shop.Presentation.Facade.Seller
         Task<SellerFilterResult> GetSellerByFilter(SellerFilterParams @params);
         Task<SellerDTO> GetSellerByUserId(long userId);
         Task<InventoryDTO> GetInventoryById(long inventoryId);
+        Task<List<InventoryDTO>> GetInventoryByProductId(long productId);
+
         Task<List<InventoryDTO>> GetInventories(long SellerId);
 
 

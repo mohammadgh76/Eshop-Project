@@ -3,6 +3,7 @@ using Common.Query;
 using Common.Query.Filters;
 using Shop.Domain.CategoryAgg;
 using Shop.Domain.ProductAgg;
+using Shop.Query.Category.DTOs;
 
 namespace Shop.Query.Product.DTOs
 {
@@ -42,22 +43,21 @@ namespace Shop.Query.Product.DTOs
 
     public class ProductDataParams : BaseFilterParam
     {
-        public string? Title { get; set; }
+        public string? Title { get; set; } = string.Empty;
         public long? Id { get; set; }
-        public string? Slug { get; set; }
+        public string? Slug { get; set; } = string.Empty;
     }
-
-
     public class ProductDtoSpecification
     {
         public string Key { get;  set; }
         public string Value { get;  set; }
     }
 
-    public class ProductDtoImages
+    public class ProductDtoImages : BaseDTO
     {
-        public string Imagename { get; internal set; }
-        public int Sequence { get; internal set; }
+        public long ProductId { get; set; }
+        public string ImageName { get;  set; }
+        public int Sequence { get;  set; }
     }
 
 }

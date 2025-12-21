@@ -3,6 +3,8 @@
     public class OperationResult<TData>
     {
         public const string SuccessMessage = "عملیات با موفقیت انجام شد";
+        public const string ErrorMessage = "عملیات با شکست مواجه شد";
+
 
         public string Message { get; set; }
         public string Title { get; set; } = null;
@@ -13,7 +15,8 @@
             return new OperationResult<TData>()
             {
                 Status = OperationResultStatus.Success,
-                Title = SuccessMessage,
+                Title = "Success",
+                Message = "عملیات با موفقیت انجام شد",
                 Data = data,
             };
         }
@@ -23,7 +26,8 @@
             {
                 Status = OperationResultStatus.NotFound,
                 Title = "NotFound",
-                Data = default(TData),
+                 Message = ErrorMessage,
+                 Data = default(TData),
             };
         }
 
@@ -33,7 +37,7 @@
             {
                 Status = OperationResultStatus.Error,
                 Title = "مشکلی در یافتن اطلاعات رخ داده است",
-                Data = default(TData),
+                 Data = default(TData),
                  Message = msg
             };
         }
@@ -92,7 +96,7 @@
             return new OperationResult()
             {
                 Status = OperationResultStatus.Success,
-                Message = SuccessMessage,
+                Message = SuccessMessage
             };
         }
         public static OperationResult Success(string message)
@@ -100,7 +104,7 @@
             return new OperationResult()
             {
                 Status = OperationResultStatus.Success,
-                Message = message,
+                Message = message
             };
         }
     }

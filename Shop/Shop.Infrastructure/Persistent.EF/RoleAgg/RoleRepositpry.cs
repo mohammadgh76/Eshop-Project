@@ -14,5 +14,10 @@ namespace Shop.Infrastructure.Persistent.EF.RoleAgg
         {
 
         }
+
+        public async Task DeleteRole(Role role)
+        {
+            Context.Roles.Remove(role);
+        }
     }
 }

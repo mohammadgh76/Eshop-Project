@@ -3,7 +3,7 @@ using Shop.Domain.SellerAgg.SellerRepo;
 
 namespace Shop.Application.Seller.EditInventory
 {
-    internal class EditInventoryCommandHandler : IBaseCommandHandler<EditInventoryCommand>
+    public class EditInventoryCommandHandler : IBaseCommandHandler<EditInventoryCommand>
     {
         private readonly ISellerRepo sellerRepo;
 
@@ -14,13 +14,13 @@ namespace Shop.Application.Seller.EditInventory
 
         public async Task<OperationResult> Handle(EditInventoryCommand request, CancellationToken cancellationToken)
         {
-            var seller = await sellerRepo.GetTracking(request.Id);
+            var seller = await sellerRepo.GetTracking(request.SellerId);
             if (seller == null)
             {
                 return OperationResult.NotFound();
             }
 
-            seller.EditInventory(request.Id, request.Count, request.Price, request.DiscountPercent);
+            seller.EditInventory(request.InventoryId, request.Count, request.Price, request.DiscountPercent);
             await sellerRepo.Save();
             return OperationResult.Success();
         }
