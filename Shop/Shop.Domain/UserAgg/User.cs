@@ -12,7 +12,11 @@ namespace Shop.Domain.UserAgg
 {
     public class User : AggregateRoot
     {
-        public User(string name, string family, string phoneNumber, string email,
+        private User()
+        {
+            
+        }
+        public User(string name , string family, string phoneNumber, string email,
             string password, Gender gender, IDomainUserService domainService)
         {
             Guard(phoneNumber, email, domainService);
@@ -23,14 +27,26 @@ namespace Shop.Domain.UserAgg
             Email = email;
             Password = password;
             Gender = gender;
+            AvatarName = "avatar.png";
+            IsActive = true;
+            Roles = new List<UserRole>();
+            Wallets = new List<Wallet>();
+            Addresses = new List<UserAddress>();
+            Tokens = new List<UserToken>();
+
+
+
         }
 
-        public string Name { get; private set; }
-        public string Family { get; private set; }
+        public string Name { get; private set; } = "";
+        public string Family { get; private set; } = "";
         public string PhoneNumber { get; private set; }
         public string Email { get; private set; }
         public string Password { get; private set; }
-        public Gender Gender { get; private set; }
+        public string AvatarName { get; private set; }
+        public bool IsActive { get; private set; }
+        public Gender Gender { get; private set; } = Gender.None;
+        public List<UserToken> Tokens { get; private set; } 
         public List<UserRole> Roles { get; private set; }
         public List<Wallet> Wallets { get; private set; }
         public List<UserAddress> Addresses { get; private set; }
@@ -44,6 +60,7 @@ namespace Shop.Domain.UserAgg
             PhoneNumber = phoneNumber;
             Email = email;
             Gender = gender;
+            IsActive = true;
         }
 
         public static User RegisterUser(string email, string phoneNumber, string password, IDomainUserService domainService)
@@ -66,14 +83,14 @@ namespace Shop.Domain.UserAgg
             Addresses.Remove(oldAddress);
         }
 
-        public void EditAddress(UserAddress address)
+        public void EditAddress(UserAddress address, long addressId)
         {
-            var oldAddress = Addresses.FirstOrDefault(f => f.Id == address.Id);
+            var oldAddress = Addresses.Find(a=> a.Id == addressId); 
             if (oldAddress == null)
                 throw new NullOrEmptyDomainDataException("Address Not found");
 
-            Addresses.Remove(oldAddress);
-            Addresses.Add(address);
+            oldAddress.Edit(address.Shire, address.City,address.PostalCode, address.PostalAddress, address.PhoneNumber, address.Name,
+                address.Family, address.NationalCode);
         }
 
         public void ChargeWallet(Wallet wallet)
@@ -82,6 +99,23 @@ namespace Shop.Domain.UserAgg
             Wallets.Add(wallet);
         }
 
+
+
+        public void SetActiveAddresses(long userId, long adressId)
+        {
+            var adressLists = Addresses.Where(a=> a.UserId ==  userId);
+            foreach (var address in adressLists)
+            {
+                address.SetDeactive();
+            }
+            var currentAdress = adressLists.FirstOrDefault(a => a.Id == adressId);
+            currentAdress.SetActive();
+
+        }
+
+
+
+
         public void SetRoles(List<UserRole> roles)
         {
             roles.ForEach(f => f.UserId = Id);
@@ -89,6 +123,14 @@ namespace Shop.Domain.UserAgg
             Roles.AddRange(roles);
         }
 
+        public void SetAvatarName(string imgName)
+        {
+            if (string.IsNullOrWhiteSpace(imgName))
+            {
+                AvatarName = "avatar.png";
+            }
+            AvatarName = imgName;
+        }
         public void Guard(string phoneNumber, string email, IDomainUserService domainService)
         {
             NullOrEmptyDomainDataException.CheckString(phoneNumber, nameof(phoneNumber));
@@ -107,6 +149,47 @@ namespace Shop.Domain.UserAgg
             if (email != Email)
                 if (domainService.IsEmailExist(email))
                     throw new InvalidDomainDataException("ایمیل تکراری است");
+        }
+
+        public void AddToken(string jwtHashedToken, string jwtHashedTokenRefreshToken,
+            DateTime refreshTokenExpireDate, DateTime jwtTokenExpireDate, string device)
+        {
+            var ActiveTokens = Tokens.Count(a => a.RefreshTokenExpireDate > DateTime.Now);
+            if (ActiveTokens > 3)
+            {
+                throw new InvalidDomainDataException($"شما {ActiveTokens} دستگاه فعال در وب سایت دارید.");
+            }
+            var userToken = new UserToken(jwtHashedToken, jwtHashedTokenRefreshToken,
+             refreshTokenExpireDate, jwtTokenExpireDate, device);
+            userToken.UserID = Id;
+            Tokens.Add(userToken);
+        }
+
+        //public void RemoveToken(long id)
+        //{
+        //    var res = Tokens.FirstOrDefault(a => a.Id == id);
+        //    if (res != null)
+        //    {
+        //        throw new InvalidDomainDataException();
+        //    }
+        //    Tokens.Remove(res);
+
+        //}
+
+        public string RemoveToken(long tokenId)
+        {
+            var token = Tokens.FirstOrDefault(f => f.Id == tokenId);
+            if (token == null)
+                throw new InvalidDomainDataException("invalid TokenId");
+
+            Tokens.Remove(token);
+            return token.JwtHashedToken;
+        }
+
+        public void ChangePassword(string newPassword)
+        {
+            NullOrEmptyDomainDataException.CheckString(newPassword, nameof(newPassword));
+            Password = newPassword;
         }
     }
 }

@@ -1,11 +1,12 @@
 ﻿using Common.Domain;
 using Common.Domain.Exceptions;
+using Shop.Domain.UserAgg.Enums;
 
 namespace Shop.Domain.UserAgg
 {
     public class Wallet : BaseEntity
     {
-        public Wallet(int price, string desciption, bool isFinally, DateTime? finallyDate, WalletType type)
+        public Wallet(int price, string desciption, bool isFinally, WalletType type)
         {
             if (price < 500)
                 throw new InvalidDomainDataException();
@@ -13,8 +14,12 @@ namespace Shop.Domain.UserAgg
             Price = price;
             Desciption = desciption;
             IsFinally = isFinally;
-            FinallyDate = finallyDate;
             Type = type;
+            if (isFinally)
+            {
+                
+                FinallyDate = DateTime.Now;
+            }
         }
 
         public long UserId { get; internal set; }

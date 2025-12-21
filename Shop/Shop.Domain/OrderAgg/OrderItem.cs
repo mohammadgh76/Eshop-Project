@@ -20,14 +20,34 @@ namespace Shop.Domain.OrderAgg
         public int Count { get; private set; }
         public int Price { get; private set; }
         public int TotalPrice => Price * Count;
+        public Order Order { get; private set; }
 
         public void ChangeCount(int newCount)
         {
             CountGuard(newCount);
-
             Count = newCount;
         }
 
+        public void IncreaseCount(int newCount)
+        {
+            CountGuard(newCount);
+            Count += newCount;
+        }
+
+        public void DecreaseCount(int newCount)
+        {
+            if (Count == 1)
+            {
+                return;
+            }
+
+            if (Count - newCount == 0)
+            {
+                return;
+            }
+            CountGuard(newCount);
+            Count -= newCount;
+        }
         public void SetPrice(int newPrice)
         {
             PriceGuard(newPrice);

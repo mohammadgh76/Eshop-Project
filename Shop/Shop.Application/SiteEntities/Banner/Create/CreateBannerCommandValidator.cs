@@ -1,0 +1,21 @@
+﻿using Common.Application;
+using Common.Application.Validation.FluentValidations;
+using FluentValidation;
+
+namespace Shop.Application.SiteEntities.Banner.Create
+{
+    public class CreateSliderCommandValidator : AbstractValidator<CreateBannerCommand> 
+    {
+        public CreateSliderCommandValidator()
+        {
+            RuleFor(r => r.ImageFile)
+                .JustImageFile();
+
+            RuleFor(r => r.Link)
+                .NotNull()
+                .NotEmpty()
+                .WithMessage(ValidationMessages.required("Link"));
+        }
+    }
+
+}

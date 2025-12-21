@@ -1,11 +1,12 @@
 ﻿using Common.Domain;
 using Common.Domain.Exceptions;
+using System.Diagnostics.Metrics;
 
 namespace Shop.Domain.SellerAgg
 {
     public class SellerInventory : BaseEntity
     {
-        public SellerInventory(long productId, int count, int price)
+        public SellerInventory(long productId, int count, int price, int discountPercent)
         {
             if (price < 1 || count < 0)
                 throw new InvalidDomainDataException();
@@ -13,11 +14,24 @@ namespace Shop.Domain.SellerAgg
             ProductId = productId;
             Count = count;
             Price = price;
+            DiscountPercent = discountPercent;
         }
 
         public long SellerId { get; internal set; }
         public long ProductId { get; private set; }
         public int Count { get; private set; }
         public int Price { get; private set; }
+        public int DiscountPercent { get; set; } = 0;
+
+
+        public void Edit(int nCount, int nPrice, int nDiscountPercent)
+        {
+            if (nPrice < 1 || nCount < 0)
+                throw new InvalidDomainDataException();
+            Count = nCount;
+            Price = nPrice;
+            DiscountPercent = nDiscountPercent;
+
+        }
     }
 }

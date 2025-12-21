@@ -14,7 +14,6 @@ namespace Shop.Domain.OrderAgg
         private Order()
         {
         }
-
         public Order(long userId)
         {
             UserId = userId;
@@ -24,7 +23,6 @@ namespace Shop.Domain.OrderAgg
 
         public long UserId { get; private set; }
         public OrderStatus Status { get; private set; }
-        public string ordername { get; private set; }
         public OrderDiscount? Discount { get; private set; }
         public OrderAddress? Address { get; private set; }
         public ShippingMethod? ShippingMethod { get; private set; }
@@ -50,11 +48,20 @@ namespace Shop.Domain.OrderAgg
 
         public void AddItem(OrderItem item)
         {
+            ChangeOrderGuard();
+
+            var oldItem = Items.FirstOrDefault(f => f.InventoryId == item.InventoryId);
+            if (oldItem != null)
+            {
+                oldItem.ChangeCount(item.Count + oldItem.Count);
+            }
+
             Items.Add(item);
         }
 
         public void RemoveItem(long itemId)
         {
+            ChangeOrderGuard();
             var currentItem = Items.FirstOrDefault(f => f.Id == itemId);
             if (currentItem != null)
                 Items.Remove(currentItem);
@@ -62,6 +69,7 @@ namespace Shop.Domain.OrderAgg
 
         public void ChangeCountItem(long itemId, int newCount)
         {
+            ChangeOrderGuard();
             var currentItem = Items.FirstOrDefault(f => f.Id == itemId);
             if (currentItem == null)
                 throw new NullOrEmptyDomainDataException();
@@ -69,6 +77,25 @@ namespace Shop.Domain.OrderAgg
             currentItem.ChangeCount(newCount);
         }
 
+        public void IncreaseItemCount(int newcount, long ItemId)
+        {
+            ChangeOrderGuard();
+            var currentItem = Items.FirstOrDefault(f => f.Id == ItemId);
+            if (currentItem == null)
+                throw new NullOrEmptyDomainDataException();
+
+            currentItem.IncreaseCount(newcount);
+        }
+
+        public void DecreaseItemCount(int newcount, long ItemId)
+        {
+            ChangeOrderGuard();
+            var currentItem = Items.FirstOrDefault(f => f.Id == ItemId);
+            if (currentItem == null)
+                throw new NullOrEmptyDomainDataException();
+
+            currentItem.DecreaseCount(newcount);
+        }
         public void ChangeStatus(OrderStatus status)
         {
             Status = status;
@@ -77,7 +104,16 @@ namespace Shop.Domain.OrderAgg
 
         public void Checkout(OrderAddress orderAddress)
         {
+            ChangeOrderGuard();
             Address = orderAddress;
+        }
+
+        public void ChangeOrderGuard()
+        {
+            if (Status != OrderStatus.Pennding)
+            {
+                throw new InvalidDomainDataException("امکان ثبت سفارش وجود ندارد");
+            }
         }
     }
 }
