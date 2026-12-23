@@ -27,7 +27,7 @@ namespace Shop.Application.Product.Create
                 request.SubCategoryId, request.SecondarySubCategoryId, request.Slug,
                 request.SeoData, _domainService);
 
-            _repository.Add(product);
+          await _repository.Add(product);
 
             var specifications = new List<ProductSpecification>();
             request.Specifications.ToList().ForEach(specification =>

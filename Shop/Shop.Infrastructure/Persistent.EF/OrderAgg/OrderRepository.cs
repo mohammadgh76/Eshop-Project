@@ -17,5 +17,10 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
         {
             return Context.Orders.FirstOrDefault(a => a.UserId == id);
         }
+
+        public void SaveCompelet()
+        {
+            Context.SaveChanges();
+        }
     }
 }

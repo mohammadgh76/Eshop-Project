@@ -9,5 +9,10 @@
         public BaseDomainException(string message) : base(message)
         {
         }
+
+        public BaseDomainException(string message, Exception innerException)
+      : base(message, innerException)
+        {
+        }
     }
 }

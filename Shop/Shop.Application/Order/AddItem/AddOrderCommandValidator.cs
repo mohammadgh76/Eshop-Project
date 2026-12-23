@@ -6,7 +6,7 @@ namespace Shop.Application.Order.AddItem
     {
         public AddOrderCommandValidator()
         {
-            RuleFor(r=> r.Count).GreaterThanOrEqualTo(1).WithMessage($"تعداد باید بیشتر از یک باشد");
+            RuleFor(r=> r.Count).GreaterThanOrEqualTo(0).WithMessage($"تعداد باید بیشتر از صفر باشد");
         }
     }
 }

@@ -20,6 +20,7 @@ namespace Shop.Application.Order.DecreaseOrderItemCount
             }
 
             currentOrder.DecreaseItemCount(request.Count, request.ItemId);
+            orderRepo.Update(currentOrder);
             await orderRepo.Save();
             return OperationResult.Success();
         }

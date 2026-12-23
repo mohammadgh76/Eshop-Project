@@ -21,6 +21,7 @@ namespace Shop.Application.Order.IncreaseOrderItemCounts
             }
 
             currentOrder.IncreaseItemCount(request.Count, request.ItemId);
+            orderRepo.Update(currentOrder);
             await orderRepo.Save();
             return OperationResult.Success();
         }

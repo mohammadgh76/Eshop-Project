@@ -19,7 +19,7 @@ namespace Shop.Infrastructure.Persistent.EF
         }
         public async Task Add(TEntity entity)
         {
-           await Context.Set<TEntity>().AddAsync(entity);
+            await Context.Set<TEntity>().AddAsync(entity);
         }
 
         public async Task AddRange(ICollection<TEntity> entities)
@@ -49,12 +49,25 @@ namespace Shop.Infrastructure.Persistent.EF
 
         public async Task<TEntity?> GetTracking(long id)
         {
-         return await  Context.Set<TEntity>().AsTracking().FirstOrDefaultAsync(t=> t.Id.Equals(id));
+            return await Context.Set<TEntity>().AsTracking().FirstOrDefaultAsync(t => t.Id.Equals(id));
         }
 
         public async Task<int> Save()
         {
-            return await Context.SaveChangesAsync();
+            try
+            {
+                return await Context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException exception)
+            {
+                throw new Common.Domain.Exceptions.ConcurrencyConflictException(
+                    "A concurrent update changed the entity before this operation completed.", exception);
+            }
+        }
+
+        public void ClearTracking()
+        {
+            Context.ChangeTracker.Clear();
         }
 
         public void Update(TEntity entity)

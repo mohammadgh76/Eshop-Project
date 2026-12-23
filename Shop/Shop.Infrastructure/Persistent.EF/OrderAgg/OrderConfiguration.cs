@@ -19,9 +19,10 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
             #region Order ValueObjects Mapping
             builder.OwnsOne(b => b.Discount, option =>
             {
-                option.Property(p=> p.DiscountTitle).IsRequired();
-                option.Property(p => p.DiscountTitle)
+                option.Property(p=> p.DiscountTitle).HasDefaultValue("shop").IsRequired();
+                option.Property(p => p.DiscountAmount)
                 .HasMaxLength(50)
+                .HasDefaultValue(10)
                 .IsRequired();
 
             });
@@ -34,6 +35,7 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
                         .IsRequired();
 
                 option.Property(p => p.ShippingType)
+                .HasDefaultValue("T-Bax")
                         .HasMaxLength(50)
                         .IsRequired();
 
@@ -48,7 +50,7 @@ namespace Shop.Infrastructure.Persistent.EF.OrderAgg
             {
                 option.ToTable("Items", "Order");            
                 option.Property(ItemsProperty=> ItemsProperty.Count).HasDefaultValue(1);
-                option.Property(ItemsProperty => ItemsProperty.Price).HasDefaultValue(100000);
+                option.Property(ItemsProperty => ItemsProperty.Price).HasDefaultValue(10);
 
             });
 

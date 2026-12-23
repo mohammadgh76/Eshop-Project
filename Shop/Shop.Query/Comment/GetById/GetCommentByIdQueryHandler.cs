@@ -1,4 +1,5 @@
-﻿using Common.Query;
+﻿using Common.Domain.Exceptions;
+using Common.Query;
 using Microsoft.EntityFrameworkCore;
 using Shop.Infrastructure.Persistent.EF;
 using Shop.Query.Comment.DTOs;
@@ -20,7 +21,7 @@ namespace Shop.Query.Comment.GetById
 
             if (comment == null)
             {
-                return null;
+                throw new NullOrEmptyDomainDataException("کامنتی با این ای دی وجود نداره");
             }
 
             var res = comment.Map();

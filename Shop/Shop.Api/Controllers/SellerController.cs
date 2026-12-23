@@ -24,6 +24,31 @@ namespace Shop.Api.Controllers
         [HttpPost("CreateSeller")]
         public async Task<ApiResult> CreateSeller(CreateSellerCommand command)
         {
+            if (User.Identity.IsAuthenticated == false)
+            {
+                return new ApiResult()
+                {
+                    IsSuccess = false,
+                    MetaData = new MetaData()
+                    {
+                        AppStatusCode = AppStatusCode.UnAuthorized,
+                        Message = "برای ثبت نام فروشگاه باید وارد سایت شوید"
+                    }
+                };
+            }
+            var result = await sellerFacade.GetSellerByUserId(User.GetUserId());
+            if(result != null)
+            {
+                return new ApiResult()
+                {
+                    IsSuccess = false,
+                    MetaData = new MetaData()
+                    {
+                        AppStatusCode = AppStatusCode.UnAuthorized,
+                        Message = "شما پیش از این فروشگاه تعریف کرده اید!"
+                    }
+                };
+            }
             command.UserId = User.GetUserId();
             var res = await sellerFacade.Create(command);
             return CommandResult(res);
@@ -54,6 +79,7 @@ namespace Shop.Api.Controllers
         public async Task<ApiResult<SellerDTO>> GetSellerById(long id)
         {
             var res = await sellerFacade.GetSellerDTO(id);
+            res.UserId = User.GetUserId();
             return QueryResult(res);
         }
 

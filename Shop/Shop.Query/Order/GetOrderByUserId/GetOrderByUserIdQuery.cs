@@ -1,5 +1,8 @@
 ﻿using Common.Query;
+using Microsoft.EntityFrameworkCore;
 using Shop.Domain.OrderAgg.OrderRepo;
+using Shop.Infrastructure.Persistent.Dapper;
+using Shop.Infrastructure.Persistent.EF;
 using Shop.Query.Order.DTOs;
 using System;
 using System.Collections.Generic;
@@ -22,10 +25,14 @@ namespace Shop.Query.Order.GetOrderByUserId
     public class GetOrderByUserIdQueryHandler : IBaseQueryHandler<GetOrderByUserIdQuery, OrderDTO>
     {
         private readonly IOrderRepo orderRepo;
+        private readonly DapperContext dapperContext;
+        private readonly ShopContext shopContext;
 
-        public GetOrderByUserIdQueryHandler(IOrderRepo orderRepo)
+        public GetOrderByUserIdQueryHandler(IOrderRepo orderRepo, DapperContext dapperContext, ShopContext shopContext)
         {
             this.orderRepo = orderRepo;
+            this.dapperContext = dapperContext;
+            this.shopContext = shopContext;
         }
 
         public async Task<OrderDTO> Handle(GetOrderByUserIdQuery request, CancellationToken cancellationToken)
@@ -35,8 +42,13 @@ namespace Shop.Query.Order.GetOrderByUserId
             {
                 return null;
             }
-           var orderDto = order.Map();
-           return orderDto;
+            var orderDto = order.Map();
+
+            orderDto.UserFullName = await shopContext.Users.Where(a => a.Id == orderDto.UserId)
+                .Select(b => $"{b.Name} {b.Family}")
+                .FirstAsync();
+            orderDto.Items = await orderDto.MapOrderItemDTO(dapperContext);
+            return orderDto;
 
         }
     }

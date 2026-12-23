@@ -1,4 +1,5 @@
 ﻿using Common.AspNetCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Comment.ChangStatus;
@@ -20,19 +21,27 @@ namespace Shop.Api.Controllers
         }
 
         [HttpGet("GetComment{id}")]
-        public async Task<ApiResult<CommentDTO>> GetComment(long id)
+        public async Task<ActionResult<ApiResult<CommentDTO>>> GetComment(long id)
         {
             var res = await commentFacade.GetById(id);
-            return QueryResult(res);
+            return QueryResultAction(res);
         }
 
-        //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]
 
+        //[Authorize]
         [HttpPost("CreateComment")]
         public async Task<ApiResult> CreateComment(CreatCommentCommand command)
         {
             var res = await commentFacade.Create(command);
             return CommandResult(res);
+        }
+        //[Authorize]
+        [CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]
+        [HttpPost("CreateCommentAction")]
+        public async Task<ActionResult<ApiResult>> CreateCommentAction(CreatCommentCommand command)
+        {
+            var res = await commentFacade.Create(command);
+            return CommandResultAction(res);
         }
 
         //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.Comment_Managment_User)]

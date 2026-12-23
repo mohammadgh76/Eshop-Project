@@ -10,9 +10,13 @@ using Shop.Application.User.EditAddress;
 using Shop.Application.User.Register;
 using Shop.Application.User.RemoveToken;
 using Shop.Application.User.ReNewToken;
+using Shop.Application.User.RevokeAllTokenFamilies;
+using Shop.Application.User.RevokeTokenFamily;
+using Shop.Application.User.RotateToken;
 using Shop.Query.User.Adress.DTOs;
 using Shop.Query.User.Adress.GetById;
 using Shop.Query.User.DTOs;
+using Shop.Query.User.UserSessionDtos;
 using Shop.Query.User.UserTokens.DTOs;
 using System;
 using System.Collections.Generic;
@@ -35,8 +39,11 @@ namespace Shop.Presentation.Facade.User
         Task<OperationResult> ReNewToken(ReNewTokenCommand command);
         Task<OperationResult> RemoveToken(RemoveTokenCommand removeToken);
         Task<OperationResult> ChangePassword(ChangePasswordCommand command);
+        Task<OperationResult> RotateUserToken(RotateTokenCommand command);
+        Task<OperationResult> RevokeTokenFamily(RevokeTokenFamilyCommand command);
+        Task<OperationResult> RevokeAllTokenFamilies(RevokeAllTokenFamiliesCommand command);
 
-
+        Task<List<UserSessionDto>> GetActiveSessions(long UserID);
 
         Task<UserDTO> GetById(long id);
         Task<UserDTO> GetByPhoneNumber(string phoneNumber);

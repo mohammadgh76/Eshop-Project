@@ -14,6 +14,7 @@ namespace Shop.Query.Order
 {
     public static class OrderMapper
     {
+
         public static OrderDTO Map(this Domain.OrderAgg.Order order)
         {
             return new OrderDTO()
@@ -26,8 +27,9 @@ namespace Shop.Query.Order
                 Discount = order.Discount,
                 Status = order.Status,
                 LastUpdate = order.LastUpdate,
-                UserFullName = "",
-                DateTime = order.CreationDate
+                UserFullName = "order.Address.Name",
+                DateTime = order.CreationDate,
+                
 
             };
         }
@@ -70,24 +72,24 @@ namespace Shop.Query.Order
         }
 
 
-        //var model = new List<OrderItemDTO>();
-        //using var connection = dapperContext.CreateConnection();
+    //    var model = new List<OrderItemDTO>();
+    //    using var connection = dapperContext.CreateConnection();
 
-        //var sql = @$"
-        //    SELECT s.ShopName, o.OrderId, o.InventoryId, o.Count, o.Price, 
-        //           p.Title AS Product_Title,
-        //           p.ImageName AS Product_ImageName,
-        //           p.Slug AS Product_Slug
-        //    FROM {dapperContext.Orders} AS o
-        //    INNER JOIN {dapperContext.Inventories} AS i ON o.InventoryId = i.Id
-        //    INNER JOIN {dapperContext.Products} AS p ON i.ProductId = p.Id
-        //    INNER JOIN 
-        //    {dapperContext.Sellers} AS s ON p.SellerId = s.Id
-        //    WHERE o.OrderId = @OrderId
+    //    var sql = @$"
+    //        SELECT s.ShopName, o.OrderId, o.InventoryId, o.Count, o.Price, 
+    //               p.Title AS Product_Title,
+    //               p.ImageName AS Product_ImageName,
+    //               p.Slug AS Product_Slug
+    //        FROM {dapperContext.Orders} AS o
+    //        INNER JOIN {dapperContext.Inventories} AS i ON o.InventoryId = i.Id
+    //        INNER JOIN {dapperContext.Products} AS p ON i.ProductId = p.Id
+    //        INNER JOIN 
+    //        {dapperContext.Sellers} AS s ON p.SellerId = s.Id
+    //        WHERE o.OrderId = @OrderId
 
-        //    ";
+    //        ";
 
-        //var result = await connection.QueryAsync<OrderItemDTO>(sql, new { OrderId });
+    //var result = await connection.QueryAsync<OrderItemDTO>(sql, new { OrderId });
 
     }
 }

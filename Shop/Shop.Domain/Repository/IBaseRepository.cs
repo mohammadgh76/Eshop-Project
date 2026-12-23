@@ -16,6 +16,7 @@ namespace Shop.Domain.Repository
         Task AddRange(ICollection<TEntity?> entities);
         void Update(TEntity entity);
         Task<int> Save();
+        void ClearTracking();
         Task<bool> ExistsAsync(Expression<Func<TEntity?, bool>> expression);
         bool Exists(Expression<Func<TEntity?, bool>> expression);
         TEntity? Get(long id);

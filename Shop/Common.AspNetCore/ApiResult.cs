@@ -20,12 +20,12 @@
 
     public enum AppStatusCode
     {
-        Success = 1,
-        NotFound = 2,
-        BadRequest = 3,
-        LogicErrore = 4,
-        UnAuthorized = 5,
-        ServerError = 6,
+        Success = 200,
+        NotFound = 404,
+        BadRequest = 400,
+        LogicErrore = 406,
+        UnAuthorized = 402,
+        ServerError = 500,
 
     }
 }

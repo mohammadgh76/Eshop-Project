@@ -51,7 +51,8 @@ namespace Common.AspNetCore.MiddleWares
             catch (InvalidDomainDataException exception)
             {
                 _logger.LogError(exception, exception.Message);
-                apiStatusCode = AppStatusCode.LogicErrore;
+                httpStatusCode = HttpStatusCode.InternalServerError;
+                apiStatusCode = AppStatusCode.ServerError;
                 SetErrorMessage(exception);
                 await WriteToResponseAsync();
             }
@@ -59,13 +60,24 @@ namespace Common.AspNetCore.MiddleWares
             {
                 _logger.LogError(exception, exception.Message);
                 httpStatusCode = HttpStatusCode.BadRequest;
+                apiStatusCode = AppStatusCode.BadRequest;
                 SetErrorMessage(exception);
                 await WriteToResponseAsync();
             }
+
+            catch (NullOrEmptyDomainDataException exception)
+            {
+                _logger.LogError(exception, exception.Message);
+                httpStatusCode = HttpStatusCode.NotFound;
+                apiStatusCode = AppStatusCode.NotFound;
+                SetErrorMessage(exception);
+                await WriteToResponseAsync();
+            }
+
             catch (Exception exception)
             {
                 _logger.LogError(exception, exception.Message);
-
+                //httpStatusCode = HttpStatusCode.BadRequest;
                 SetErrorMessage(exception);
                 await WriteToResponseAsync();
             }

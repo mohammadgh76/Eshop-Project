@@ -32,6 +32,7 @@ namespace Shop.Application.Order.AddItem
             if (order == null)
             {
                 order = new Domain.OrderAgg.Order(request.UserId);
+                await orderRepo.Add(order);
             }
 
             if (IsRequestCountExceedingInventory(inventory,order))
@@ -39,10 +40,18 @@ namespace Shop.Application.Order.AddItem
                 return OperationResult.Error("تعداد درخواستی محصول بیشتر از موجودی ماست");
             }
 
-            order.AddItem(new OrderItem(request.InventoryId, request.Count, inventory.Price));
-            await orderRepo.Save();
-            return OperationResult.Success();
-
+            if (order.Items.Any(a=> a.InventoryId == request.InventoryId) == false)
+            {
+                order.AddItem(new OrderItem(request.InventoryId, request.Count, inventory.Price));
+                orderRepo.Update(order);
+                await orderRepo.Save();
+                return OperationResult.Success();
+            }
+                var neworderItems = order.Items.FirstOrDefault(a=> a.InventoryId == request.InventoryId);
+                neworderItems.IncreaseCount(request.Count);
+                orderRepo.Update(order);
+                await orderRepo.Save();
+                return OperationResult.Success();
         }
 
         private bool IsRequestCountExceedingInventory(InventoryDtoDomain inventory, Domain.OrderAgg.Order order)

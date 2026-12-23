@@ -22,6 +22,7 @@ namespace Shop.Application.Order.DeletItem
             }
 
             currentorder.RemoveItem(request.ItemId);
+            orderRepo.Update(currentorder);
             await orderRepo.Save();
             return OperationResult.Success();
         }

@@ -4,18 +4,23 @@ using Common.Application.FileUtil.Services;
 using Common.AspNetCore;
 using Common.AspNetCore.MiddleWares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
+using OfficeOpenXml;
 using Shop.Api.Infra;
 using Shop.Api.Infra.JwtUtilt;
 using Shop.Config;
 using System.Net;
 using System.Text;
 
-var builder = WebApplication.CreateBuilder(args);
-
+//var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    EnvironmentName = Environments.Development
+});
 // Add services to the container.
 //add new services
 
@@ -29,11 +34,12 @@ builder.Services.AddControllers()
                 IsSuccess = false,
                 MetaData = new()
                 {
-                    AppStatusCode = AppStatusCode.BadRequest,
+                    AppStatusCode = AppStatusCode.LogicErrore,
                     Message = ModelStateUtil.GetModelStateErrors(context.ModelState)
                 }
             };
-            return new BadRequestObjectResult(result);
+
+            return new ObjectResult(result);
         });
     });
 
@@ -56,6 +62,18 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddJwtAuthentication(config);
+
+// Refresh-token cookies are sent by browsers, so unsafe cookie-authenticated
+// endpoints require an ASP.NET Core antiforgery request token in this header.
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.Name = "__Host-kk-antiforgery";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.None;
+    options.Cookie.Path = "/";
+});
 
 builder.Services.AddSwaggerGen(opt =>
 {
@@ -86,16 +104,37 @@ builder.Services.AddSwaggerGen(opt =>
     });
 });
 
+var allowedOrigins = config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
+if (allowedOrigins.Length == 0 && builder.Environment.IsDevelopment())
+{
+    allowedOrigins = new[] { "https://localhost:5173" };
+}
+
+if (allowedOrigins.Length == 0 && builder.Environment.IsProduction())
+{
+    throw new InvalidOperationException(
+        "Cors:AllowedOrigins must contain the exact Client application origin(s) in production.");
+}
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowSpecificOrigin",
-        policy => policy.AllowAnyOrigin()
-                        .AllowAnyHeader()
-                        .AllowAnyMethod());
+    options.AddPolicy("AllowSpecificOrigin", policy =>
+    {
+        if (allowedOrigins.Length > 0)
+        {
+            policy.WithOrigins(allowedOrigins);
+        }
+
+        policy.AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials()
+              .WithExposedHeaders("X-CSRF-TOKEN");
+    });
 });
 
 
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 
@@ -105,9 +144,10 @@ app.UseStaticFiles();
 
 app.UseHttpsRedirection();
 
+app.UseRouting();
+app.UseCors("AllowSpecificOrigin");
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseCors("AllowSpecificOrigin");
 //ApiCustomExceptionHandlerMiddlewareExtensions.UseApiCustomExceptionHandler(app);
 app.UseApiCustomExceptionHandler();
 app.MapControllers();

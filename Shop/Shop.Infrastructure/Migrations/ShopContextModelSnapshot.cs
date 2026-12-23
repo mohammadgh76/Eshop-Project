@@ -480,7 +480,7 @@ namespace Shop.Infrastructure.Migrations
                             b1.Property<int>("Price")
                                 .ValueGeneratedOnAdd()
                                 .HasColumnType("int")
-                                .HasDefaultValue(100000);
+                                .HasDefaultValue(10);
 
                             b1.HasKey("OrderId", "Id");
 
@@ -498,12 +498,16 @@ namespace Shop.Infrastructure.Migrations
                                 .HasColumnType("bigint");
 
                             b1.Property<int>("DiscountAmount")
-                                .HasColumnType("int");
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(50)
+                                .HasColumnType("int")
+                                .HasDefaultValue(10);
 
                             b1.Property<string>("DiscountTitle")
                                 .IsRequired()
-                                .HasMaxLength(50)
-                                .HasColumnType("nvarchar(50)");
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("nvarchar(max)")
+                                .HasDefaultValue("shop");
 
                             b1.HasKey("OrderId");
 
@@ -525,8 +529,10 @@ namespace Shop.Infrastructure.Migrations
 
                             b1.Property<string>("ShippingType")
                                 .IsRequired()
+                                .ValueGeneratedOnAdd()
                                 .HasMaxLength(50)
-                                .HasColumnType("nvarchar(50)");
+                                .HasColumnType("nvarchar(50)")
+                                .HasDefaultValue("T-Bax");
 
                             b1.HasKey("OrderId");
 
@@ -766,6 +772,12 @@ namespace Shop.Infrastructure.Migrations
                                 .HasMaxLength(100)
                                 .HasColumnType("nvarchar(100)");
 
+                            b1.Property<bool>("IsConsumed")
+                                .HasColumnType("bit");
+
+                            b1.Property<bool>("IsRevoked")
+                                .HasColumnType("bit");
+
                             b1.Property<string>("JwtHashedToken")
                                 .IsRequired()
                                 .HasMaxLength(250)
@@ -782,10 +794,24 @@ namespace Shop.Infrastructure.Migrations
                             b1.Property<DateTime>("RefreshTokenExpireDate")
                                 .HasColumnType("datetime2");
 
+                            b1.Property<long?>("ReplacedByTokenId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<byte[]>("RowVersion")
+                                .IsConcurrencyToken()
+                                .IsRequired()
+                                .ValueGeneratedOnAddOrUpdate()
+                                .HasColumnType("rowversion");
+
+                            b1.Property<Guid>("TokenFamilyId")
+                                .HasColumnType("uniqueidentifier");
+
                             b1.Property<long>("UserID")
                                 .HasColumnType("bigint");
 
                             b1.HasKey("Id");
+
+                            b1.HasIndex("TokenFamilyId");
 
                             b1.HasIndex("UserID");
 
