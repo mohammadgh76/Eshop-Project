@@ -55,6 +55,14 @@ namespace Shop.Infrastructure.Persistent.EF.UserAgg
 
                 op.Property(a => a.Device)
                     .IsRequired().HasMaxLength(100);
+
+                op.Property(a => a.TokenFamilyId).IsRequired();
+                op.Property(a => a.IsConsumed).IsRequired();
+                op.Property(a => a.IsRevoked).IsRequired();
+                op.Property(a => a.ReplacedByTokenId);
+                op.Property(a => a.RowVersion).IsRowVersion().IsConcurrencyToken();
+                //op.HasIndex(a => a.JwtHashedTokenRefreshToken).IsUnique();
+                op.HasIndex(a => a.TokenFamilyId);
             });
 
             builder.OwnsMany(b => b.Addresses, op =>

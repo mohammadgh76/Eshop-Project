@@ -10,5 +10,6 @@ namespace Shop.Domain.OrderAgg.OrderRepo
     public interface IOrderRepo : IBaseRepository<Order>
     {
         Task<Order> GetCurrentUserOrder(long id);
+        void SaveCompelet();
     }
 }

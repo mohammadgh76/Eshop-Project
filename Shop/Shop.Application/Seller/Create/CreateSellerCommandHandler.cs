@@ -17,11 +17,19 @@ namespace Shop.Application.Seller.Create
 
         public async Task<OperationResult> Handle(CreateSellerCommand request, CancellationToken cancellationToken)
         {
-            var seller = new Domain.SellerAgg.Seller(request.UserId,request.ShopName, request.NationalCode, service);
 
-            await sellerRepo.Add(seller);
-            await sellerRepo.Save();
-            return OperationResult.Success();
+            var res = await sellerRepo.ExistsSelllerDetailsAsync(a => a.NationalCode == request.NationalCode || a.ShopName == request.ShopName);
+            if (res == false)
+            {
+
+                var seller = new Domain.SellerAgg.Seller(request.UserId, request.ShopName, request.NationalCode, service);
+                await sellerRepo.Add(seller);
+                await sellerRepo.Save();
+                return OperationResult.Success();
+
+            }
+            
+            return OperationResult.Error(".شما قبلا در پنل فروشندگان ثبت نام کرده اید. وارد پنل فروشندگان شوید");
         }
     }
 }

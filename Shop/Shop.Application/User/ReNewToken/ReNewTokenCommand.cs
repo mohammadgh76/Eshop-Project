@@ -12,8 +12,6 @@ namespace Shop.Application.User.ReNewToken
     {
         public long TokenId { get; set; }
         public long UserId { get; set; }
-
-
         public ReNewTokenCommand(long tokenId, long userId)
         {
             TokenId = tokenId;

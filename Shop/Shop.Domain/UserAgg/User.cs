@@ -14,9 +14,9 @@ namespace Shop.Domain.UserAgg
     {
         private User()
         {
-            
+
         }
-        public User(string name , string family, string phoneNumber, string email,
+        public User(string name, string family, string phoneNumber, string email,
             string password, Gender gender, IDomainUserService domainService)
         {
             Guard(phoneNumber, email, domainService);
@@ -45,9 +45,9 @@ namespace Shop.Domain.UserAgg
         public string Password { get; private set; }
         public string AvatarName { get; private set; }
         public bool IsActive { get; private set; }
-        public Gender Gender { get; private set; } = Gender.None;
-        public List<UserToken> Tokens { get; private set; } 
         public List<UserRole> Roles { get; private set; }
+        public Gender Gender { get; private set; } = Gender.None;
+        public List<UserToken> Tokens { get; private set; }
         public List<Wallet> Wallets { get; private set; }
         public List<UserAddress> Addresses { get; private set; }
 
@@ -85,11 +85,11 @@ namespace Shop.Domain.UserAgg
 
         public void EditAddress(UserAddress address, long addressId)
         {
-            var oldAddress = Addresses.Find(a=> a.Id == addressId); 
+            var oldAddress = Addresses.Find(a => a.Id == addressId);
             if (oldAddress == null)
                 throw new NullOrEmptyDomainDataException("Address Not found");
 
-            oldAddress.Edit(address.Shire, address.City,address.PostalCode, address.PostalAddress, address.PhoneNumber, address.Name,
+            oldAddress.Edit(address.Shire, address.City, address.PostalCode, address.PostalAddress, address.PhoneNumber, address.Name,
                 address.Family, address.NationalCode);
         }
 
@@ -99,11 +99,9 @@ namespace Shop.Domain.UserAgg
             Wallets.Add(wallet);
         }
 
-
-
         public void SetActiveAddresses(long userId, long adressId)
         {
-            var adressLists = Addresses.Where(a=> a.UserId ==  userId);
+            var adressLists = Addresses.Where(a => a.UserId == userId);
             foreach (var address in adressLists)
             {
                 address.SetDeactive();
@@ -112,9 +110,6 @@ namespace Shop.Domain.UserAgg
             currentAdress.SetActive();
 
         }
-
-
-
 
         public void SetRoles(List<UserRole> roles)
         {
@@ -154,7 +149,7 @@ namespace Shop.Domain.UserAgg
         public void AddToken(string jwtHashedToken, string jwtHashedTokenRefreshToken,
             DateTime refreshTokenExpireDate, DateTime jwtTokenExpireDate, string device)
         {
-            var ActiveTokens = Tokens.Count(a => a.RefreshTokenExpireDate > DateTime.Now);
+            var ActiveTokens = Tokens.Count(a => a.RefreshTokenExpireDate > DateTime.UtcNow);
             if (ActiveTokens > 3)
             {
                 throw new InvalidDomainDataException($"شما {ActiveTokens} دستگاه فعال در وب سایت دارید.");
@@ -175,6 +170,47 @@ namespace Shop.Domain.UserAgg
         //    Tokens.Remove(res);
 
         //}
+
+        public void ReplaceToken(
+            long currentTokenId,
+            string newJwtHash,
+            string newRefreshHash,
+            DateTime refreshExpiresAt,
+            DateTime accessExpiresAt,
+            string device)
+        {
+            var current = Tokens.FirstOrDefault(t => t.Id == currentTokenId);
+            if (current == null || current.IsConsumed || current.IsRevoked)
+                throw new InvalidDomainDataException("Refresh token is no longer active.");
+
+            var replacement = new UserToken(newJwtHash, newRefreshHash,
+                refreshExpiresAt, accessExpiresAt, device)
+            { UserID = Id };
+            replacement.SetFamily(current.TokenFamilyId);
+            Tokens.Add(replacement);
+            current.MarkConsumed();
+        }
+
+        public void RevokeTokenFamily(Guid familyId)
+        {
+            var familyTokens = Tokens.Where(t => t.TokenFamilyId == familyId).ToList();
+            foreach (var token in familyTokens)
+                token.Revoke();
+        }
+
+        public void RevokeTokenFamilyForToken(long tokenId)
+        {
+            var token = Tokens.FirstOrDefault(t => t.Id == tokenId);
+            if (token == null)
+                throw new InvalidDomainDataException("Refresh token was not found.");
+
+            RevokeTokenFamily(token.TokenFamilyId);
+        }
+        public void RevokeAllTokenFamilies()
+        {
+            foreach (var token in Tokens)
+                token.Revoke();
+        }
 
         public string RemoveToken(long tokenId)
         {

@@ -62,7 +62,7 @@ namespace Shop.Api.Controllers
         }
         //[CustomPerrmissinChecker(Domain.RoleAgg.Enums.Permission.User_Order_Managment)]
         [HttpPost("AddItem")]
-        public async Task<ApiResult> AddItem([FromQuery] AddOrderCommandViewModel viewModel)
+        public async Task<ApiResult> AddItem(AddOrderCommandViewModel viewModel)
         {
             var command = new AddOrderCommand(viewModel.InventoryId, viewModel.Count,
                User.GetUserId());

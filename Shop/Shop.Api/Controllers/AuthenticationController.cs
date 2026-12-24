@@ -1,185 +1,350 @@
 ﻿using Common.Application;
 using Common.Application.SecurityUtil;
 using Common.AspNetCore;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Shop.Api.Infra.JwtUtilt;
 using Shop.Api.ViewModel.Auth;
 using Shop.Application.User.AddToken;
 using Shop.Application.User.Register;
-using Shop.Domain.UserAgg;
+using Shop.Application.User.RevokeAllTokenFamilies;
+using Shop.Application.User.RevokeTokenFamily;
+using Shop.Application.User.RotateToken;
 using Shop.Presentation.Facade.User;
-using Shop.Query.User.DTOs;
-using System.Net.WebSockets;
-using System.Runtime.Intrinsics.Arm;
+using Shop.Query.User.UserSessionDtos;
+using System.Security.Cryptography;
 using UAParser;
 
 namespace Shop.Api.Controllers
 {
-
     public class AuthenticationController : ApiController
     {
-        private readonly IUserFacade userFacade;
-        IConfiguration configuration;
+        private const string RefreshCookieName = "__Host-kk-refresh";
+        private const string CsrfHeaderName = "X-CSRF-TOKEN";
+        private static readonly TimeSpan RefreshTokenLifetime = TimeSpan.FromDays(8);
 
-        public AuthenticationController(IUserFacade userFacade, IConfiguration configuration)
+        private readonly IUserFacade userFacade;
+        private readonly IConfiguration configuration;
+        private readonly IAntiforgery antiforgery;
+
+        public AuthenticationController(
+            IUserFacade userFacade,
+            IConfiguration configuration,
+            IAntiforgery antiforgery)
         {
             this.userFacade = userFacade;
             this.configuration = configuration;
+            this.antiforgery = antiforgery;
         }
 
         [HttpPost("Login")]
-        public async Task<ApiResult<LoginDto>> LoginUser(LoginViewModel loginViewModel)
+        public async Task<ApiResult<LoginDto>> LoginUser([FromBody] LoginViewModel loginViewModel)
         {
             var user = await userFacade.GetByPhoneNumber(loginViewModel.PhoneNumber);
-            if (user == null) 
+            if (user == null || !Sha256Hasher.IsCompare(user.Password, loginViewModel.Password))
             {
-                var res = OperationResult<LoginDto>.Error("کاربر با مشخصات وارد شده یافت نشد");
-                return CommandResult(res);
+                return CommandResult(OperationResult<LoginDto>.Error("کاربر با مشخصات وارد شده یافت نشد"));
             }
 
-            if (Sha256Hasher.IsCompare(user.Password, loginViewModel.Password) is false)
+            if (!user.IsActive)
             {
-                var res = OperationResult<LoginDto>.Error("پسورد اشتباه است");
-                return CommandResult(res);
+                return CommandResult(OperationResult<LoginDto>.Error("کاربر فعال نیست"));
             }
 
-            if (user.IsActive == false)
-            {
-                var res = OperationResult<LoginDto>.Error("کاربر فعال نیست");
-                return CommandResult(res);
-            }
+            var device = GetDeviceDescription();
+            var accessToken = JwtTokenBuilder.BuildToken(user, configuration);
+            var refreshToken = CreateRefreshToken();
 
-            var uaParser = Parser.GetDefault();
-            var header = HttpContext.Request.Headers["user-agent"].ToString();
-            var device = "windows";
-            if (header != null)
-            {
-                var info = uaParser.Parse(header);
-                device = $"{info.Device.Family}/{info.OS.Family} {info.OS.Major}.{info.OS.Minor} - {info.UA.Family}";
-            }
+            var tokenResult = await userFacade.AddUserTokens(new AddTokenCommand(
+                Sha256Hasher.Hash(accessToken),
+                Sha256Hasher.Hash(refreshToken),
+                DateTime.UtcNow.AddDays(8), // Refresh token expiry
+                DateTime.UtcNow.AddDays(7), // Access token expiry
+                device,
+                user.Id));
 
-            var token = JwtTokenBuilder.BuildToken(user, configuration);
-            var refreshToken = Guid.NewGuid().ToString();
-
-            var hashJwt = Sha256Hasher.Hash(token);
-            var hashRefreshToken = Sha256Hasher.Hash(refreshToken);
-
-            var tokenResult = await userFacade.AddUserTokens(new AddTokenCommand(hashJwt, hashRefreshToken, DateTime.Now.AddDays(7), DateTime.Now.AddDays(8),device,user.Id));
             if (tokenResult.Status != OperationResultStatus.Success)
             {
-                var res2 = OperationResult<LoginDto>.Error();
-                return CommandResult(res2);
+                return CommandResult(OperationResult<LoginDto>.Error(tokenResult.Message));
             }
 
-            return new ApiResult<LoginDto>()
+            SetRefreshCookie(refreshToken);
+            IssueCsrfRequestToken();
+            Response.Headers.CacheControl = "no-store";
+
+            return new ApiResult<LoginDto>
             {
-                Data = new LoginDto()
-                {
-                    Token = token,
-                    RefreshToken = refreshToken,
-                },
+                Data = new LoginDto { Token = accessToken },
                 IsSuccess = true,
                 MetaData = null
             };
         }
 
         [HttpPost("Register")]
-        public async Task<ApiResult> Register(RegisterViewModel registerViewModel)
+        public async Task<ApiResult> Register([FromBody] RegisterViewModel registerViewModel)
         {
-            var command = new UserRegisterCommand(registerViewModel.PhoneNumber, registerViewModel.Password,registerViewModel.Email);
-            var res = await userFacade.Register(command);
-            //Console.WriteLine(CommandResult(res));
-            return CommandResult(res);
+            var command = new UserRegisterCommand(
+                registerViewModel.PhoneNumber,
+                registerViewModel.Password,
+                registerViewModel.Email);
+
+            var result = await userFacade.Register(command);
+            return CommandResult(result);
         }
 
         [HttpPost("RefreshTokens")]
-        public async Task<ApiResult<LoginDto>> RefreshToken([FromQuery] string RefreshToken)
+        public async Task<ActionResult<ApiResult<LoginDto>>> RefreshToken()
         {
-            var res = await userFacade.GetUserRefreshTokenDto(RefreshToken);
-            if (res == null)
+            if (!await antiforgery.IsRequestValidAsync(HttpContext))
             {
-                return CommandResult(OperationResult<LoginDto>.NotFound());
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.Error("درخواست نامعتبر است")));
             }
 
-            if (res.JwtTokenExpireDate > DateTime.Now)
+            if (!Request.Cookies.TryGetValue(RefreshCookieName, out var refreshToken) ||
+                string.IsNullOrWhiteSpace(refreshToken))
             {
-                return CommandResult(OperationResult<LoginDto>.Error("توکن هنوز منقضی نشده است"));
-
+                ClearRefreshCookie();
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.NotFound()));
             }
 
-            if (res.RefreshTokenExpireDate > DateTime.Now)
+            var stored = await userFacade.GetUserRefreshTokenDto(refreshToken);
+            if (stored is null || stored.IsRevoked)
             {
-                return CommandResult(OperationResult<LoginDto>.Error(" رفرش توکن هنوز منقضی نشده است"));
-
+                ClearRefreshCookie();
+                Response.Headers.CacheControl = "no-store";
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.Error("نشست معتبر نیست یا باطل شده است.")));
             }
 
-            await userFacade.ReNewToken(new Application.User.ReNewToken.ReNewTokenCommand(res.Id, res.UserID));
-
-            var user = await userFacade.GetById(res.UserID);
-
-            var parser = Parser.GetDefault();
-            var userInfo = parser.Parse(HttpContext.Request.Headers.UserAgent);
-            var device = $"{userInfo.Device.Family}-{userInfo.Device.Model}-{userInfo.Device.Brand}-" +
-                $" {userInfo.OS.Family} - {userInfo.OS.Major} - {userInfo.OS.Minor} -" +
-                $"{userInfo.UA.Family}";
-
-            var token = JwtTokenBuilder.BuildToken(user, configuration);
-            var refreshToken = Guid.NewGuid().ToString();
-
-
-            var hashToken = Sha256Hasher.Hash(token);
-            var hashRefreshToken = Sha256Hasher.Hash(refreshToken);
-
-            await userFacade.AddUserTokens(new Application.User.AddToken.AddTokenCommand(hashToken, hashRefreshToken, DateTime.Now.AddDays(7),
-                 DateTime.Now.AddDays(8), device, user.Id));
-
-            return new ApiResult<LoginDto>()
+            if (stored.IsConsumed)
             {
-                Data = new LoginDto()
-                {
-                    Token = token,
-                    RefreshToken = refreshToken,
-                },
+                await userFacade.RevokeTokenFamily(
+                    new RevokeTokenFamilyCommand(stored.UserID, stored.TokenFamilyId));
+                ClearRefreshCookie();
+                Response.Headers.CacheControl = "no-store";
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.Error("استفاده مجدد از Refresh Token شناسایی شد؛ نشست باطل شد.")));
+            }
+
+            var now = DateTime.UtcNow;
+            if (stored.RefreshTokenExpireDate <= now || stored.JwtTokenExpireDate > now)
+            {
+                ClearRefreshCookie();
+                Response.Headers.CacheControl = "no-store";
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.Error("Refresh Token منقضی است یا هنوز زمان تمدید آن نرسیده است.")));
+            }
+
+            var user = await userFacade.GetById(stored.UserID);
+            if (user is null || !user.IsActive)
+            {
+                ClearRefreshCookie();
+                Response.Headers.CacheControl = "no-store";
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.Error("کاربر یافت نشد یا غیرفعال است.")));
+            }
+
+            var accessToken = JwtTokenBuilder.BuildToken(user, configuration);
+            var nextRefreshToken = CreateRefreshToken();
+
+            var result = await userFacade.RotateUserToken(new RotateTokenCommand(
+                    user.Id,
+                    stored.Id,
+                    Sha256Hasher.Hash(accessToken),
+                    Sha256Hasher.Hash(nextRefreshToken),
+                    DateTime.UtcNow.AddDays(7),
+                    DateTime.UtcNow.AddDays(8),
+                    GetDeviceDescription()));
+
+            if (result.Status != OperationResultStatus.Success)
+            {
+                ClearRefreshCookie();
+                Response.Headers.CacheControl = "no-store";
+                return Unauthorized(CommandResult(OperationResult<LoginDto>.Error(result.Message)));
+            }
+
+            SetRefreshCookie(nextRefreshToken);
+            IssueCsrfRequestToken();
+            Response.Headers.CacheControl = "no-store";
+            return Ok(new ApiResult<LoginDto>
+            {
+                Data = new LoginDto { Token = accessToken },
                 IsSuccess = true,
                 MetaData = null
-            };
-
+            });
         }
-
-        //[Authorize]
-        //[HttpDelete("LogOut")]
-        //public async Task<ApiResult> LogOut()
-        //{
-        //    //var token = HttpContext.Request.Headers.Authorization.ToString().Replace("bearer", "");
-
-        //    var token = await HttpContext.GetTokenAsync("access_token");
-        //    var res = await userFacade.GetUserTokenDto(token);
-        //    if (res is null)
-        //    {
-        //        return CommandResult(OperationResult.NotFound());
-        //    }
-
-        //    var user = await userFacade.GetById(res.UserID);
-
-        //    await userFacade.ReNewToken(new Application.User.ReNewToken.ReNewTokenCommand(res.UserID, res.Id));
-        //    return CommandResult(OperationResult.Success());
-        //}
 
         [Authorize]
         [HttpDelete("logout")]
-        public async Task<ApiResult> Logout()
+        public async Task<ActionResult<ApiResult>> Logout()
         {
-            var token = await HttpContext.GetTokenAsync("access_token");
-            var result = await userFacade.GetUserTokenDto(token);
-            if (result == null)
-                return CommandResult(OperationResult.NotFound());
+            if (!await antiforgery.IsRequestValidAsync(HttpContext))
+            {
+                return Unauthorized(CommandResult(OperationResult.Error("درخواست نامعتبر است")));
+            }
 
-            await userFacade.RemoveToken(new Application.User.RemoveToken.RemoveTokenCommand(result.UserID, result.Id));
-            return CommandResult(OperationResult.Success());
+            var accessToken = await HttpContext.GetTokenAsync("access_token");
+            if (string.IsNullOrWhiteSpace(accessToken))
+            {
+                ClearRefreshCookie();
+                return Unauthorized(CommandResult(OperationResult.NotFound()));
+            }
+
+            var storedToken = await userFacade.GetUserTokenDto(accessToken);
+            if (storedToken == null)
+            {
+                ClearRefreshCookie();
+                return Unauthorized(CommandResult(OperationResult.NotFound()));
+            }
+
+            var revokeResult = await userFacade.RevokeTokenFamily(
+                new RevokeTokenFamilyCommand(storedToken.UserID, storedToken.TokenFamilyId));
+
+            ClearRefreshCookie();
+            Response.Cookies.Delete("__Host-kk-antiforgery", CreateSecureCookieOptions());
+            Response.Headers.CacheControl = "no-store";
+
+            return revokeResult.Status == OperationResultStatus.Success
+                ? CommandResult(OperationResult.Success())
+                : Unauthorized(CommandResult(OperationResult.Error("خروج از حساب کامل نشد")));
         }
 
+        [Authorize]
+        [HttpGet("sessions")]
+        public async Task<ActionResult<ApiResult<List<UserSessionDto>>>> GetActiveSessions()
+        {
+
+            Response.Headers.CacheControl = "no-store";
+
+            var accessToken = await HttpContext.GetTokenAsync("access_token");
+            if (string.IsNullOrWhiteSpace(accessToken))
+                return Unauthorized(QueryResult(OperationResult<List<UserSessionDto>>.NotFound())); 
+
+            var currentToken = await userFacade.GetUserTokenDto(accessToken);
+            if (currentToken is null || currentToken.UserID != User.GetUserId())
+                return Unauthorized(CommandResult(OperationResult<List<UserSessionDto>>.NotFound()));
+
+            var sessios = await userFacade.GetActiveSessions(User.GetUserId());
+            foreach (var session in sessios)
+                session.IsCurrent = session.TokenFamilyId == currentToken.TokenFamilyId;
+
+            return QueryResult(sessios);
+            
+        }
+
+
+        [Authorize]
+        [HttpDelete("sessions/{tokenFamilyId:guid}")]
+        public async Task<ActionResult<ApiResult>> RevokeSession(Guid tokenFamilyId)
+        {
+            Response.Headers.CacheControl = "no-store";
+            if (!await antiforgery.IsRequestValidAsync(HttpContext))
+                return Unauthorized(CommandResult(OperationResult.Error("درخواست نامعتبر است")));
+
+            var result = await userFacade.RevokeTokenFamily(
+                new RevokeTokenFamilyCommand(User.GetUserId(), tokenFamilyId));
+
+            var accessToken = await HttpContext.GetTokenAsync("access_token");
+            var currentToken = string.IsNullOrWhiteSpace(accessToken)
+                ? null
+                : await userFacade.GetUserTokenDto(accessToken);
+
+            if (currentToken?.TokenFamilyId == tokenFamilyId)
+            {
+                ClearRefreshCookie();
+                Response.Cookies.Delete("__Host-kk-antiforgery", CreateSecureCookieOptions());
+            }
+
+            Response.Headers.CacheControl = "no-store";
+            return result.Status == OperationResultStatus.Success
+                ? Ok(CommandResult(result))
+                : NotFound(CommandResult(result));
+        }
+
+        [Authorize]
+        [HttpDelete("sessions")]
+        public async Task<ActionResult<ApiResult>> LogoutAllSessions()
+        {
+            Response.Headers.CacheControl = "no-store";
+            if (!await antiforgery.IsRequestValidAsync(HttpContext))
+                return Unauthorized(CommandResult(OperationResult.Error("درخواست نامعتبر است")));
+
+            var result = await userFacade.RevokeAllTokenFamilies(
+                new RevokeAllTokenFamiliesCommand(User.GetUserId()));
+
+            ClearRefreshCookie();
+            Response.Cookies.Delete("__Host-kk-antiforgery", CreateSecureCookieOptions());
+            Response.Headers.CacheControl = "no-store";
+
+            return result.Status == OperationResultStatus.Success
+                ? Ok(CommandResult(result))
+                : NotFound(CommandResult(result));
+        }
+
+        [Authorize]
+        [HttpGet("csrf-token")]
+        public IActionResult GetCsrfToken()
+        {
+            var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+
+            Response.Headers["X-CSRF-TOKEN"] = tokens.RequestToken ?? string.Empty;
+            Response.Headers.CacheControl = "no-store";
+
+            return Ok(new
+            {
+                message = "CSRF token generated successfully."
+            });
+        }
+        private void SetRefreshCookie(string refreshToken)
+        {
+            Response.Cookies.Append(RefreshCookieName, refreshToken, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                Path = "/",
+                IsEssential = true,
+                Expires = DateTimeOffset.UtcNow.Add(RefreshTokenLifetime)
+            });
+        }
+
+        private void ClearRefreshCookie()
+        {
+            Response.Cookies.Delete(RefreshCookieName, CreateSecureCookieOptions());
+        }
+
+        private static CookieOptions CreateSecureCookieOptions() => new()
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.None,
+            Path = "/",
+            IsEssential = true
+        };
+
+        private void IssueCsrfRequestToken()
+        {
+            var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+            Response.Headers[CsrfHeaderName] = tokens.RequestToken ?? string.Empty;
+        }
+
+        private static string CreateRefreshToken()
+        {
+            return WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
+        }
+
+        private string GetDeviceDescription()
+        {
+            var parser = Parser.GetDefault();
+            var userAgent = Request.Headers.UserAgent.ToString();
+            if (string.IsNullOrWhiteSpace(userAgent))
+            {
+                return "Unknown device";
+            }
+
+            var info = parser.Parse(userAgent);
+            var description = $"{info.Device.Family}/{info.OS.Family} {info.OS.Major}.{info.OS.Minor} - {info.UA.Family}";
+            return description.Length <= 100 ? description : description[..100];
+        }
     }
 }

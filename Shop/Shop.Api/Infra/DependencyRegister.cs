@@ -8,30 +8,19 @@ namespace Shop.Api.Infra
         {
             service.AddAutoMapper(typeof(MapperProfile).Assembly);
             service.AddTransient<CustomJwtValidation>();
+
+            #region Future External Services And Critical Steps For Production Enviorment
+
             //service.AddHttpClient<IZibalService, ZibalService>();
-
-            service.AddCors(options =>
-            {
-                options.AddPolicy(name: "ShopApi",
-                    builder =>
-                    {
-                        builder.AllowAnyOrigin()
-                            .AllowAnyMethod()
-                            .AllowAnyHeader();
-                    });
-            });
             //service.AddMemoryCache();
-
             ////load general configuration from appsettings.json
             //service.Configure<IpRateLimitOptions>(configuration.GetSection("IpRateLimiting"));
-
             ////load ip rules from appsettings.json
             //service.Configure<IpRateLimitPolicies>(configuration.GetSection("IpRateLimitPolicies"));
-
             //// inject counter and rules stores
             //service.AddInMemoryRateLimiting();
-
             //service.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
+            #endregion
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Common.Application;
+﻿using AngleSharp.Dom;
+using Common.Application;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -16,15 +17,6 @@ namespace Common.AspNetCore
     {
         protected ApiResult CommandResult(OperationResult result)
         {
-            //var res = new ApiResult();
-            //if (result.Status == OperationResultStatus.Success)
-            //{
-            //    res.IsSuccess = true;
-            //    res.MetaData.Message = result.Message;
-            //    res.MetaData.AppStatusCode = result.Status.MapStatusCode();
-            //}
-
-            //return res;
             return new ApiResult()
             {
 
@@ -34,7 +26,43 @@ namespace Common.AspNetCore
                     Message = result.Message,
                     AppStatusCode = result.Status.MapStatusCode()
                 }
+            }; ;
+        }
+
+
+        protected ActionResult<ApiResult> CommandResultAction(OperationResult result)
+        {
+            var res = new ApiResult()
+            {
+
+                IsSuccess = result.Status == OperationResultStatus.Success,
+                MetaData = new MetaData()
+                {
+                    Message = result.Message,
+                    AppStatusCode = result.Status.MapStatusCode()
+                }
+            }; ;
+
+            return new ObjectResult(res) 
+            {
+                StatusCode = (int)res.MetaData.AppStatusCode
             };
+        }
+
+        protected ActionResult<ApiResult> CommandFalairResult(OperationResult result)
+        {
+            var res = new ApiResult()
+            {
+
+                IsSuccess = result.Status == OperationResultStatus.Success,
+                MetaData = new MetaData()
+                {
+                    Message = result.Message,
+                    AppStatusCode = result.Status.MapStatusCode()
+                }
+            };
+
+            return new ObjectResult(res);
         }
 
         protected ApiResult<TData> CommandResult<TData>(
@@ -76,6 +104,26 @@ namespace Common.AspNetCore
                     Message = "عملیات با موفقیت انجام شد",
                     AppStatusCode = AppStatusCode.Success
                 }
+            };
+        }
+
+        protected ActionResult<ApiResult<TData>> QueryResultAction<TData>(TData result)
+        {
+
+            var res  = new ApiResult<TData>()
+            {
+                IsSuccess = true,
+                Data = result,
+                MetaData = new MetaData()
+                {
+                    Message = "عملیات با موفقیت انجام شد",
+                    AppStatusCode = AppStatusCode.Success
+                }
+            };
+
+            return new ObjectResult(res)
+            {
+                StatusCode = (int)res.MetaData.AppStatusCode
             };
         }
     }

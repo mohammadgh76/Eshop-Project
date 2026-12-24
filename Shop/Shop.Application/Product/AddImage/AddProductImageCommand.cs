@@ -12,7 +12,7 @@ namespace Shop.Application.Product.AddImage
     public class AddProductImageCommand : IBaseCommand
     {
 
-        public IFormFile  ImageName { get;  set; }
+        public IFormFile ImageName { get;  set; }
         public long ProductId { get;  set; }
         public int Sequence { get;  set; }
 

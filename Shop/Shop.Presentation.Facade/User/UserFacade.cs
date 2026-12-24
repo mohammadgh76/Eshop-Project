@@ -12,10 +12,15 @@ using Shop.Application.User.EditAddress;
 using Shop.Application.User.Register;
 using Shop.Application.User.RemoveToken;
 using Shop.Application.User.ReNewToken;
+using Shop.Application.User.RevokeAllTokenFamilies;
+using Shop.Application.User.RevokeTokenFamily;
+using Shop.Application.User.RotateToken;
 using Shop.Query.User.DTOs;
 using Shop.Query.User.GetbyFilter;
 using Shop.Query.User.GetById;
 using Shop.Query.User.GetByPhonnember;
+using Shop.Query.User.GetUserActiveSession;
+using Shop.Query.User.UserSessionDtos;
 using Shop.Query.User.UserTokens.DTOs;
 using Shop.Query.User.UserTokens.GetByJwtToken;
 using Shop.Query.User.UserTokens.GetByRefreahToken;
@@ -122,6 +127,26 @@ namespace Shop.Presentation.Facade.User
         }
 
         public async Task<OperationResult> ChangePassword(ChangePasswordCommand command)
+        {
+            return await mediator.Send(command);
+        }
+
+        public async Task<OperationResult> RotateUserToken(RotateTokenCommand command)
+        {
+            return await mediator.Send(command);
+        }
+
+        public async Task<OperationResult> RevokeTokenFamily(RevokeTokenFamilyCommand command)
+        {
+            return await mediator.Send(command);
+        }
+
+        public async Task<List<UserSessionDto>> GetActiveSessions(long UserID)
+        {
+            return await mediator.Send(new GetUserActiveSessionQuery(UserID));
+        }
+
+        public async Task<OperationResult> RevokeAllTokenFamilies(RevokeAllTokenFamiliesCommand command)
         {
             return await mediator.Send(command);
         }

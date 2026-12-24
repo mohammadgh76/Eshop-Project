@@ -62,10 +62,10 @@ namespace Shop.Query.Product
 
                 }).ToList();
 
-            if (product.SubSubCategory != null)
+            if (product.SubCategory != null)
             {
                 var Subcategory = shopContext.Categories
-                    .Where(a => a.Id == product.SubSubCategory.Id)
+                    .Where(a => a.Id == product.SubCategory.Id)
                     .Select(s => new ProductCategoryDto()
                     {
                         Id = product.Id,

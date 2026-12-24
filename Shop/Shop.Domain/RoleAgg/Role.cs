@@ -16,6 +16,7 @@ namespace Shop.Domain.RoleAgg
 
         private Role()
         {
+            
         }
 
         public Role(string title, List<RolePermission> permissions)

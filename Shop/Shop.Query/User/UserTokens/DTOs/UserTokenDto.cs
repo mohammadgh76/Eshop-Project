@@ -15,5 +15,9 @@ namespace Shop.Query.User.UserTokens.DTOs
         public DateTime JwtTokenExpireDate { get; set; }
         public string Device { get; set; }
         public long UserID { get; set; }
+        public Guid TokenFamilyId { get; set; }
+        public bool IsConsumed { get; set; }
+        public bool IsRevoked { get; set; }
+        public long? ReplacedByTokenId { get; set; }
     }
 }

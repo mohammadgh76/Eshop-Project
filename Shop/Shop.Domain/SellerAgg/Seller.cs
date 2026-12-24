@@ -29,12 +29,7 @@ namespace Shop.Domain.SellerAgg
             ShopName = shopName;
             NationalCode = nationalCode;
             Inventories = new List<SellerInventory>();
-            if (sellerDomainService.CheckSellerInfoIsDuplicated(new Seller()
-            { UserId = userId, ShopName = shopName, NationalCode = nationalCode }))
-
-            {
-                throw new InvalidDomainDataException("اطلاعات نامعتبر است");
-            }
+            
 
         }
 

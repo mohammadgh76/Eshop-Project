@@ -26,6 +26,7 @@ namespace Shop.Application.Order.CheckOut
                 request.PhoneNumber, request.Name, request.Family, request.NationalCode);
 
             currentorder.Checkout(address);
+            orderRepo.Update(currentorder);
             await orderRepo.Save();
             return OperationResult.Success();
         }

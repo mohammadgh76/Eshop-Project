@@ -19,6 +19,8 @@ namespace Shop.Domain.OrderAgg
             UserId = userId;
             Status = OrderStatus.Pennding;
             Items = new List<OrderItem>();
+            Discount = new OrderDiscount("test", 0);
+            ShippingMethod = new ShippingMethod("post", 10);
         }
 
         public long UserId { get; private set; }
